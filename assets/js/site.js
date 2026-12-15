@@ -119,7 +119,7 @@
           <p class="stream-desc">${item.summary}</p>
           <div class="stream-fields">${item.corridor}, ${item.format}</div>
           <div class="stream-actions">
-            <a class="stream-link" href="${item.url}">Inspect corpus &rarr;</a>
+            <a class="stream-link" href="${item.url}">Explore dataset &rarr;</a>
             <a class="stream-link is-secondary" href="/contact/?dataset=${encodeURIComponent(item.id)}#sample">Request sample</a>
           </div>
         </article>`

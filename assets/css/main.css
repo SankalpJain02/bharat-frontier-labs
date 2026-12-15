@@ -502,23 +502,23 @@ select {
 
 .pixel-wave-canvas {
   inline-size: 100%;
-  block-size: 92px;
+  block-size: 240px;
   display: block;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
 
 .pixel-wave-canvas.is-subtle {
-  block-size: 56px;
+  block-size: 112px;
 }
 
 @media (max-width: 768px) {
   .pixel-wave-canvas {
-    block-size: 62px;
+    block-size: 164px;
   }
 
   .pixel-wave-canvas.is-subtle {
-    block-size: 40px;
+    block-size: 76px;
   }
 }
 
