@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Bharat Frontier Labs — Pixel Canvas Engine
-   1. Animated Pixel-Cloud backgrounds behind #0b21e2 cobalt sections
-   2. 90px & 168px Pixel-Dither edge wave transitions (Mindcase + Liquid Pay)
-   3. Pixelated Cobalt Radar Sphere for "How It Works"
-   All respect prefers-reduced-motion.
+   Bharat Frontier Labs — Pixel Canvas Engine (v3)
+   1. Calibrated Cobalt Pixel-Cloud backgrounds (#0b21e2 -> #2b41fa max,
+      guaranteeing >= 5.28:1 body contrast across every pixel)
+   2. Pixel-Dither edge wave transitions between Cobalt, White, and Deep Cobalt
+   All animations respect prefers-reduced-motion.
    ========================================================================== */
 
 (function () {
@@ -44,11 +44,11 @@
 
     const palette = [
       null,
-      "#1329eb",
-      "#1b33f5",
-      "#2741fc",
-      "#3651ff",
-      "#4f67ff"
+      "#1026e8",
+      "#152ced",
+      "#1c33f2",
+      "#233af6",
+      "#2b41fa"
     ];
 
     canvases.forEach((canvas, idx) => {
@@ -77,16 +77,15 @@
 
         for (let y = 0; y < rows; y++) {
           for (let x = 0; x < cols; x++) {
-            const n = fbm(x * 0.048 + t * 0.35, y * 0.055 - t * 0.12, seed);
+            const n = fbm(x * 0.048 + t * 0.32, y * 0.055 - t * 0.1, seed);
             const sparkle = hash2D(x, y, seed + 99);
 
-            // Organic cloud clusters matching Mindcase's cobalt pixel atmosphere
             if (n > 0.54) {
               const lvl = Math.min(5, Math.floor((n - 0.54) / 0.075) + 1);
               ctx.fillStyle = palette[lvl];
               ctx.fillRect(x, y, 1, 1);
-            } else if (sparkle > 0.992) {
-              ctx.fillStyle = "rgba(255,255,255,0.20)";
+            } else if (sparkle > 0.994) {
+              ctx.fillStyle = "rgba(255,255,255,0.16)";
               ctx.fillRect(x, y, 1, 1);
             }
           }
@@ -107,9 +106,9 @@
         io.observe(canvas);
 
         function tick(now) {
-          if (visible && now - lastFrame > 160) {
+          if (visible && now - lastFrame > 180) {
             lastFrame = now;
-            phase += 0.045;
+            phase += 0.04;
             render(phase);
           }
           requestAnimationFrame(tick);
@@ -119,7 +118,7 @@
     });
   }
 
-  /* 2. Pixel-Dither Edge Waves (Mindcase 90px & Liquid Pay 168px Dissolve) */
+  /* 2. Pixel-Dither Edge Waves */
   function initPixelWaves() {
     const canvases = document.querySelectorAll("canvas.pixel-wave-canvas");
     if (!canvases.length) return;
@@ -131,15 +130,14 @@
       const topColor = canvas.dataset.top || "#0b21e2";
       const bottomColor = canvas.dataset.bottom || "#ffffff";
       const seed = Number(canvas.dataset.seed || (idx * 19 + 7));
-      const isDissolve = canvas.dataset.style === "dissolve";
-      const cellDesktop = isDissolve ? 8 : 10;
+      const cellDesktop = canvas.classList.contains("is-subtle") ? 8 : 10;
 
       function render() {
         const rect = canvas.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         const cell = window.innerWidth < 640 ? 6 : cellDesktop;
         const cols = Math.max(16, Math.ceil(rect.width / cell));
-        const rows = Math.max(6, Math.ceil(rect.height / cell));
+        const rows = Math.max(5, Math.ceil(rect.height / cell));
         canvas.width = cols;
         canvas.height = rows;
 
@@ -148,14 +146,13 @@
 
         ctx.fillStyle = topColor;
         for (let y = 0; y < rows; y++) {
-          const progress = (y + 0.5) / rows; // 0 at top -> 1 at bottom
+          const progress = (y + 0.5) / rows;
           for (let x = 0; x < cols; x++) {
-            const waveNoise = fbm(x * (isDissolve ? 0.14 : 0.18), y * 0.22, seed);
-            const scatter = hash2D(x, y, seed + 41) * (isDissolve ? 0.52 : 0.44);
+            const waveNoise = fbm(x * 0.18, y * 0.22, seed);
+            const scatter = hash2D(x, y, seed + 41) * 0.44;
             const threshold = progress * 1.15 - 0.12;
             const value = waveNoise * 0.65 + scatter;
 
-            // Keep top row mostly solid and bottom row cleanly open
             if (y === 0 && value > 0.14) {
               ctx.fillRect(x, y, 1, 1);
             } else if (y < rows - 1 && value > threshold) {
@@ -171,69 +168,8 @@
     });
   }
 
-  /* 3. Pixelated Cobalt Radar Sphere ("How It Works") */
-  function initRadarSphere() {
-    const canvas = document.querySelector("canvas.radar-sphere-canvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const size = 28; // 28x28 crisp pixel grid
-    canvas.width = size;
-    canvas.height = size;
-    const shades = ["#0b21e2", "#152bf0", "#223af7", "#364eff", "#5065ff"];
-    let tickStep = 0;
-
-    function draw(step) {
-      ctx.clearRect(0, 0, size, size);
-      const cx = (size - 1) / 2;
-      const cy = (size - 1) / 2;
-      const radius = 12.6;
-
-      for (let y = 0; y < size; y++) {
-        for (let x = 0; x < size; x++) {
-          const dx = x - cx;
-          const dy = y - cy;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist <= radius) {
-            const n = fbm(x * 0.24 + step * 0.18, y * 0.24 - step * 0.12, 77);
-            const rim = dist / radius;
-            const idx = Math.min(
-              shades.length - 1,
-              Math.max(0, Math.floor((n * 0.8 + (1 - rim) * 0.35) * shades.length))
-            );
-            ctx.fillStyle = shades[idx];
-            ctx.fillRect(x, y, 1, 1);
-          }
-        }
-      }
-    }
-
-    draw(0);
-    if (!prefersReducedMotion) {
-      let last = 0;
-      let visible = true;
-      const io = new IntersectionObserver(
-        (entries) => { visible = entries[0].isIntersecting; },
-        { threshold: 0.05 }
-      );
-      io.observe(canvas);
-
-      function loop(now) {
-        if (visible && now - last > 200) {
-          last = now;
-          tickStep += 0.22;
-          draw(tickStep);
-        }
-        requestAnimationFrame(loop);
-      }
-      requestAnimationFrame(loop);
-    }
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
     initPixelClouds();
     initPixelWaves();
-    initRadarSphere();
   });
 })();

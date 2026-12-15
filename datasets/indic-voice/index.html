@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b21e2">
   <title>Indic Voice &amp; Speech — Bharat Frontier Labs</title>
   <meta name="description" content="11,500+ hours of consented Indian multilingual and code-switched voice across 22 languages. 48kHz studio stems and real noisy environments.">
   <link rel="canonical" href="https://bharatfrontierlabs.com/datasets/indic-voice/">
   <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/main.css">
 </head>
@@ -43,12 +45,12 @@
       </div>
       <div class="concierge-grid">
         <ul class="concierge-links">
-          <li><a href="/">home <span>00</span></a></li>
-          <li><a href="/datasets/manufacturing-video/">manufacturing video <span>01</span></a></li>
-          <li><a href="/datasets/indic-voice/" aria-current="page">indic voice <span>02</span></a></li>
-          <li><a href="/datasets/">all datasets <span>03</span></a></li>
-          <li><a href="/about/">about <span>04</span></a></li>
-          <li><a href="/contact/#sample">request a sample <span>05</span></a></li>
+          <li><a href="/">home</a></li>
+          <li><a href="/datasets/manufacturing-video/">manufacturing video</a></li>
+          <li><a href="/datasets/indic-voice/" aria-current="page">indic voice</a></li>
+          <li><a href="/datasets/">all twelve corpora</a></li>
+          <li><a href="/about/">about</a></li>
+          <li><a href="/contact/#sample">request a sample</a></li>
         </ul>
         <div class="concierge-meta">
           <div class="concierge-meta-block">
@@ -66,7 +68,7 @@
           </div>
         </div>
       </div>
-      <div style="font-family:var(--font-label);font-size:11px;letter-spacing:0.18em;color:rgba(255,255,255,0.34);text-transform:uppercase;">clean provenance. no asterisks.</div>
+      <div class="concierge-foot">clean provenance, no asterisks. captured on working floors across india.</div>
     </div>
   </nav>
 
@@ -75,7 +77,7 @@
       <canvas class="pixel-cloud-canvas" data-seed="59" data-cell="8" aria-hidden="true"></canvas>
       <div class="section-inner">
         <div class="container">
-          <div class="breadcrumb-mono"><a href="/datasets/">DATASETS</a> / <strong>INDIC VOICE</strong></div>
+          <div class="breadcrumb-mono"><a href="/datasets/">Datasets</a> / <strong>Indic Voice</strong></div>
           <h1 class="dataset-h1">
             real voices across 22 indian languages,
             <span class="corner-frame">
@@ -87,12 +89,12 @@
             </span>
           </h1>
           <p class="dataset-hero-sub">
-            11,500+ hours of unscripted bilingual conversation, expressive studio audio, and real noisy environments. dual-channel isolated mics, zero scraped podcasts.
+            11,500+ hours of unscripted bilingual conversation, expressive studio audio, and real noisy environments. Dual-channel isolated microphones, zero scraped podcasts.
           </p>
           <div class="dataset-hero-actions">
             <a class="btn btn-white" href="/contact/?dataset=indic-voice#sample">Request 10-Min Audio Slice &rarr;</a>
           </div>
-          <div class="dataset-hero-meta">48kHz 24-bit WAV + 8kHz telephony &middot; 9,400+ consented speakers &middot; word-level JSONL</div>
+          <div class="dataset-hero-meta">48kHz 24-bit WAV and 8kHz telephony from 9,400+ consented speakers, paired with word-level JSONL.</div>
         </div>
       </div>
     </section>
@@ -124,16 +126,14 @@
       </div>
     </section>
 
-    <!-- Live Interactive Utterance Schema -->
-    <section class="section-paper" id="streams">
+    <section class="section-surface" id="streams">
       <div class="container">
-        <span class="section-index">01 &mdash; LIVE UTTERANCE SCHEMA</span>
         <h2 class="section-h2">how real code-switching actually reads.</h2>
 
         <div class="audio-preview-box" data-audio-preview>
-          <div class="joined-inspector-head" style="border-block-end-color:var(--d-stroke);">
-            <span class="left">DUAL-CHANNEL CONVERSATION &middot; BENGALURU BOOTH B &middot; SNR 24.6 dB</span>
-            <span class="right">utteranceId: &quot;bfl_blr_hi_en_8821&quot;</span>
+          <div class="joined-inspector-head">
+            <span class="left">Dual-channel conversation, Bengaluru Booth B (SNR 24.6 dB)</span>
+            <span class="right">utteranceId: &ldquo;bfl_blr_hi_en_8821&rdquo;</span>
           </div>
 
           <div class="audio-preview-bar">
@@ -153,22 +153,20 @@
             <div class="transcript-line" data-transcript-line data-start="2.8" data-end="5.6">
               <span class="t-ts">00:02.8 &ndash; 05.6</span>
               <span class="t-spk">SPK_B (M, 34)</span>
-              <span>&ldquo;[barge-in 0.3s] Haan mila, but invoice pe <strong>HSN code mismatch</strong> aa raha hai &mdash; warehouse gate hold karega.&rdquo;</span>
+              <span>&ldquo;[barge-in 0.3s] Haan mila, but invoice pe <strong>HSN code mismatch</strong> aa raha hai, warehouse gate hold karega.&rdquo;</span>
             </div>
             <div class="transcript-line" data-transcript-line data-start="5.6" data-end="8.4">
               <span class="t-ts">00:05.6 &ndash; 08.4</span>
               <span class="t-spk">SPK_A (F, 29)</span>
-              <span>&ldquo;Achha ek minute, let me call Ramesh &mdash; <strong>revised PDF abhi</strong> five minutes mein bhejti hoon.&rdquo;</span>
+              <span>&ldquo;Achha ek minute, let me call Ramesh. <strong>Revised PDF abhi</strong> five minutes mein bhejti hoon.&rdquo;</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Language & Environment Table -->
     <section class="section-white" id="environments">
       <div class="container">
-        <span class="section-index">02 &mdash; ACOUSTIC COVERAGE</span>
         <h2 class="section-h2">studio clean and street loud.</h2>
 
         <div class="data-table-wrap">
@@ -221,21 +219,21 @@
       <div class="section-inner">
         <div class="container closing-stack">
           <h2 class="section-h2">hear ten raw<br>minutes, free.</h2>
-          <p class="closing-sub">dual-channel 48kHz stems and code-switched transcripts delivered inside 24 hours.</p>
+          <p class="closing-sub">Dual-channel 48kHz stems and code-switched transcripts delivered inside 24 hours.</p>
           <a class="btn btn-white" href="/contact/?dataset=indic-voice#sample">Request Voice Sample &rarr;</a>
-          <a class="closing-email" href="/datasets/manufacturing-video/">next: manufacturing video &rarr;</a>
+          <a class="closing-email" href="/datasets/manufacturing-video/">Next: inspect manufacturing video &rarr;</a>
         </div>
       </div>
     </section>
 
     <div class="pixel-wave-wrap" aria-hidden="true">
-      <canvas class="pixel-wave-canvas" data-top="#0b21e2" data-bottom="#010101" data-seed="93"></canvas>
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#0b21e2" data-bottom="#07169e" data-seed="93"></canvas>
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer is-compact">
     <div class="container">
-      <div class="footer-bottom" style="padding-block-start:0;">
+      <div class="footer-bottom">
         <span>copyright &copy; 2026 Bharat Frontier Labs.</span>
         <div class="footer-bottom-links">
           <a href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>

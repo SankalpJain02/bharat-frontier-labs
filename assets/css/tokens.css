@@ -1,7 +1,9 @@
 /* ==========================================================================
-   Bharat Frontier Labs — Design Tokens
-   Pixel-faithful design system: #0b21e2 cobalt, #ffffff / #fafafa paper,
-   #010101 ink, 0px geometry, Geist Pixel Display + Manrope + Geist Mono.
+   Bharat Frontier Labs — Design Tokens (v3)
+   Unified Electric Cobalt (#0b21e2) & Crisp White (#ffffff) system.
+   All foreground/background pairs verified >= WCAG 2.2 AA (4.5:1 body, 3:1 large).
+   Display: Geist Pixel Square (per Mindcase / Liquid Pay brief).
+   Body & Mono: IBM Plex Sans + IBM Plex Mono (industrial engineering poise).
    ========================================================================== */
 
 @font-face {
@@ -13,73 +15,49 @@
   size-adjust: 85%;
 }
 
-@font-face {
-  font-family: "Geist Mono";
-  src: url("../fonts/GeistMono-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  /* Core Palette — exact reference values */
-  --d-blue: #0b21e2;
-  --d-blue-bright: #1b2ae8;
-  --d-blue-hover: #2936e6;
-  --d-blue-subtle: #2b3fe8;
-  --d-blue-soft: #e7e9fc;
-  --d-blue-chip: #f5f6fe;
-  --d-blue-bar-muted: #a6aef5;
+  /* Semantic Light Surfaces & Ink (Cobalt-tinted midnight ink, never cold black) */
+  --bg: #ffffff;
+  --surface: #f5f7ff;
+  --surface-alt: #eef2ff;
+  --text: #0d1330;           /* 18.21:1 on #ffffff */
+  --text-muted: #4a516d;     /*  7.81:1 on #ffffff, 7.30:1 on #f5f7ff */
+  --line: #d8ddf2;
+  --line-strong: #0d1330;
 
-  --d-ink: #010101;
-  --d-black: #0a0a0a;
-  --d-foreground: #1a1a1a;
-  --d-grey: #6b6b6b;
-  --d-text-muted: #8a8a8a;
-  --d-muted: #969696;
+  /* Semantic Brand Cobalt System */
+  --accent: #0b21e2;         /*  9.01:1 on #ffffff */
+  --accent-hover: #0818b8;
+  --accent-deep: #07169e;    /* 12.98:1 with #ffffff (footer & grounded bands) */
+  --accent-soft: #e6ebff;    /* 15.35:1 with #0d1330 */
 
-  --d-bg: #ffffff;
-  --d-paper: #fafafa;
-  --d-surface-muted: #f5f5f5;
-  --d-chip: #f0f0f0;
-  --d-chip-ink: #141414;
+  /* Foreground on Cobalt & Deep Cobalt */
+  --on-accent: #ffffff;            /*  9.01:1 on #0b21e2, >= 6.48:1 over clouds */
+  --on-accent-muted: #e2e7ff;      /*  7.34:1 on #0b21e2, >= 5.28:1 over clouds */
+  --on-accent-dim: #c2cbff;        /*  5.70:1 on #0b21e2, >= 4.10:1 over clouds (large H1) */
+  --on-accent-unlit: #9aa6ff;      /*  3.98:1 on #0b21e2 (large 32px+ manifesto) */
+  --on-deep-muted: #d4dbff;        /*  9.51:1 on #07169e */
+  --on-deep-subtle: #bcc7ff;       /*  7.88:1 on #07169e */
+  --line-on-accent: rgba(255, 255, 255, 0.24);
+  --line-on-accent-strong: rgba(255, 255, 255, 0.44);
 
-  --d-stroke: #e6e6e6;
-  --d-line: #ebebeb;
-  --d-border-strong: #010101;
-  --d-border-on-blue: rgba(255, 255, 255, 0.20);
-  --d-border-on-blue-strong: rgba(255, 255, 255, 0.36);
-
-  /* Semantic Status & Chart Accents */
-  --d-green: #1baf7a;
-  --d-red: #e34948;
-  --d-amber: #d97706;
-
-  /* Button Tokens */
-  --d-btn: #010101;
-  --d-btn-hover: #2b2b2b;
-  --d-btn-pressed: #141414;
-  --d-btn-ink: #ffffff;
+  /* Semantic Status */
+  --danger: #b42318;         /*  6.57:1 on #ffffff */
+  --danger-bg: #fef3f2;
+  --success: #067647;
 
   /* Typography */
-  --font-display: "BFL Display", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-label: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-mono: "Space Mono", "Geist Mono", ui-monospace, monospace;
+  --font-display: "BFL Display", "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-label: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Strict Architectural Geometry */
+  /* Architectural 0px Geometry */
   --radius: 0px;
   --rail-width: 52px;
   --container-max: 1224px;
   --container-wide: 1336px;
-  --container-reading: 820px;
-  --nav-height: 76px;
 
-  /* Elevation (mostly flat; focused hero bar shadow) */
-  --shadow-hero-bar: 0 24px 80px -20px rgba(0, 0, 20, 0.6);
-  --shadow-toast: 0 18px 48px -12px rgba(1, 1, 1, 0.16);
-
-  /* Motion */
+  /* Quiet Motion (150ms–360ms eased) */
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-ui: cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
 }

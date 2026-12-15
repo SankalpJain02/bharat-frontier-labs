@@ -28,7 +28,7 @@ window.BFL_DATASETS = [
     metric: "11,500+ hrs",
     format: "48kHz WAV",
     license: "Licensed / Exclusive",
-    corridor: "22 Languages · Pan-India",
+    corridor: "22 Languages, Pan-India",
     url: "/datasets/indic-voice/",
     featured: true,
     icon: "voice",

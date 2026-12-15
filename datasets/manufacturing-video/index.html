@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b21e2">
   <title>Manufacturing Video — Bharat Frontier Labs</title>
   <meta name="description" content="4,200+ hours of synchronized 4K60 egocentric and calibrated overhead Indian factory video. Audited and consented for US frontier AI.">
   <link rel="canonical" href="https://bharatfrontierlabs.com/datasets/manufacturing-video/">
   <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/main.css">
 </head>
@@ -43,12 +45,12 @@
       </div>
       <div class="concierge-grid">
         <ul class="concierge-links">
-          <li><a href="/">home <span>00</span></a></li>
-          <li><a href="/datasets/manufacturing-video/" aria-current="page">manufacturing video <span>01</span></a></li>
-          <li><a href="/datasets/indic-voice/">indic voice <span>02</span></a></li>
-          <li><a href="/datasets/">all datasets <span>03</span></a></li>
-          <li><a href="/about/">about <span>04</span></a></li>
-          <li><a href="/contact/#sample">request a sample <span>05</span></a></li>
+          <li><a href="/">home</a></li>
+          <li><a href="/datasets/manufacturing-video/" aria-current="page">manufacturing video</a></li>
+          <li><a href="/datasets/indic-voice/">indic voice</a></li>
+          <li><a href="/datasets/">all twelve corpora</a></li>
+          <li><a href="/about/">about</a></li>
+          <li><a href="/contact/#sample">request a sample</a></li>
         </ul>
         <div class="concierge-meta">
           <div class="concierge-meta-block">
@@ -66,7 +68,7 @@
           </div>
         </div>
       </div>
-      <div style="font-family:var(--font-label);font-size:11px;letter-spacing:0.18em;color:rgba(255,255,255,0.34);text-transform:uppercase;">clean provenance. no asterisks.</div>
+      <div class="concierge-foot">clean provenance, no asterisks. captured on working floors across india.</div>
     </div>
   </nav>
 
@@ -75,7 +77,7 @@
       <canvas class="pixel-cloud-canvas" data-seed="37" data-cell="8" aria-hidden="true"></canvas>
       <div class="section-inner">
         <div class="container">
-          <div class="breadcrumb-mono"><a href="/datasets/">DATASETS</a> / <strong>MANUFACTURING VIDEO</strong></div>
+          <div class="breadcrumb-mono"><a href="/datasets/">Datasets</a> / <strong>Manufacturing Video</strong></div>
           <h1 class="dataset-h1">
             every factory motion your model has never seen,
             <span class="corner-frame">
@@ -87,12 +89,12 @@
             </span>
           </h1>
           <p class="dataset-hero-sub">
-            4,200+ hours of synchronized wrist and calibrated overhead 4K60 footage across 14 working Indian floors. joined by one immutable <code>clipId</code>.
+            4,200+ hours of synchronized wrist and calibrated overhead 4K60 footage across 14 working Indian factory floors, joined by one immutable <code>clipId</code>.
           </p>
           <div class="dataset-hero-actions">
             <a class="btn btn-white" href="/contact/?dataset=manufacturing-video#sample">Request 10-Min Raw Slice &rarr;</a>
           </div>
-          <div class="dataset-hero-meta">4K 60fps H.265 / ProRes &middot; PyTorch WebDataset &middot; S3 / GCS direct sync</div>
+          <div class="dataset-hero-meta">Delivered as 4K 60fps H.265 or ProRes in PyTorch WebDataset shards via direct S3 or GCS sync.</div>
         </div>
       </div>
     </section>
@@ -124,16 +126,14 @@
       </div>
     </section>
 
-    <!-- One Clean Joined Clip Inspector -->
-    <section class="section-paper" id="streams">
+    <section class="section-surface" id="streams">
       <div class="container">
-        <span class="section-index">01 &mdash; SCHEMA</span>
         <h2 class="section-h2">three streams, one clip ID.</h2>
 
         <div class="joined-inspector">
           <div class="joined-inspector-head">
-            <span class="left">REAL SHIFT RECORD &middot; PUNE BAY 04</span>
-            <span class="right">clipId: &quot;bfl_pune_cnc_0419&quot;</span>
+            <span class="left">Real shift record from Pune Bay 04</span>
+            <span class="right">clipId: &ldquo;bfl_pune_cnc_0419&rdquo;</span>
           </div>
           <div class="joined-inspector-cols">
             <div class="joined-col">
@@ -150,26 +150,26 @@
               <div class="joined-col-tag">kinematics timeline</div>
               <div class="timeline-event">
                 <div class="timeline-event-top"><span>fixture_clamp_release</span><span class="ts">00:00.0 &ndash; 00:04.2</span></div>
-                <div class="timeline-event-sub">Left palm stabilizes housing; right hand disengages hex clamp</div>
+                <div class="timeline-event-sub">Left palm stabilizes housing while right hand disengages hex clamp.</div>
               </div>
               <div class="timeline-event">
                 <div class="timeline-event-top"><span>vernier_bore_measure</span><span class="ts">00:08.9 &ndash; 00:16.4</span></div>
-                <div class="timeline-event-sub">Digital caliper inner-jaw contact &middot; 38.02 mm pass</div>
+                <div class="timeline-event-sub">Digital caliper inner-jaw contact confirms 38.02 mm pass tolerance.</div>
               </div>
               <div class="timeline-event">
                 <div class="timeline-event-top"><span>burr_rework_recovery</span><span class="ts">00:16.4 &ndash; 00:24.1</span></div>
-                <div class="timeline-event-sub">Operator spots burr and deburrs manually &mdash; real error recovery</div>
+                <div class="timeline-event-sub">Operator spots burr and deburrs manually, capturing genuine error recovery.</div>
               </div>
             </div>
             <div class="joined-col">
               <div class="joined-col-tag">provenance</div>
               <div class="timeline-event">
                 <div class="timeline-event-top"><span>Worker Release</span><span class="ts">VERIFIED</span></div>
-                <div class="timeline-event-sub">Marathi + English signed release &middot; Hash <code>9c4a...e71b</code></div>
+                <div class="timeline-event-sub">Marathi and English signed release, hash <code>9c4a...e71b</code>.</div>
               </div>
               <div class="timeline-event">
                 <div class="timeline-event-top"><span>Facility Commercial IP</span><span class="ts">CLEARED</span></div>
-                <div class="timeline-event-sub">Zero OEM blueprints in frame &middot; US commercial AI rights</div>
+                <div class="timeline-event-sub">Zero OEM blueprints in frame, cleared for worldwide commercial AI training.</div>
               </div>
             </div>
           </div>
@@ -177,10 +177,8 @@
       </div>
     </section>
 
-    <!-- Operation Breakdown Table -->
     <section class="section-white" id="operations">
       <div class="container">
-        <span class="section-index">02 &mdash; COVERAGE</span>
         <h2 class="section-h2">what sits ready today.</h2>
 
         <div class="data-table-wrap">
@@ -239,21 +237,21 @@
       <div class="section-inner">
         <div class="container closing-stack">
           <h2 class="section-h2">inspect ten raw<br>minutes, free.</h2>
-          <p class="closing-sub">unedited wrist + overhead 4K60 slice and JSONL annotations delivered within 24 hours.</p>
+          <p class="closing-sub">Unedited wrist and overhead 4K60 slice with JSONL annotations delivered within 24 hours.</p>
           <a class="btn btn-white" href="/contact/?dataset=manufacturing-video#sample">Request Manufacturing Sample &rarr;</a>
-          <a class="closing-email" href="/datasets/indic-voice/">next: indic voice dataset &rarr;</a>
+          <a class="closing-email" href="/datasets/indic-voice/">Next: inspect Indic voice data &rarr;</a>
         </div>
       </div>
     </section>
 
     <div class="pixel-wave-wrap" aria-hidden="true">
-      <canvas class="pixel-wave-canvas" data-top="#0b21e2" data-bottom="#010101" data-seed="83"></canvas>
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#0b21e2" data-bottom="#07169e" data-seed="83"></canvas>
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer is-compact">
     <div class="container">
-      <div class="footer-bottom" style="padding-block-start:0;">
+      <div class="footer-bottom">
         <span>copyright &copy; 2026 Bharat Frontier Labs.</span>
         <div class="footer-bottom-links">
           <a href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>

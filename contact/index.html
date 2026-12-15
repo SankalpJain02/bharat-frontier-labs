@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>request a sample — Bharat Frontier Labs</title>
+  <meta name="theme-color" content="#0b21e2">
+  <title>Request a Sample — Bharat Frontier Labs</title>
   <meta name="description" content="Request an unedited 10-minute manufacturing video or Indic voice sample slice straight from the founder.">
   <link rel="canonical" href="https://bharatfrontierlabs.com/contact/">
   <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/main.css">
 </head>
@@ -32,7 +34,7 @@
   <main id="main" class="whitepaper-main">
     <div class="whitepaper-body" id="sample">
       <h1 class="whitepaper-h1">request a sample</h1>
-      <div class="whitepaper-meta">Direct Founder Line &middot; 24-Hour Raw Slice Turnaround</div>
+      <div class="whitepaper-meta">Direct founder line with 24-hour raw slice turnaround</div>
 
       <div class="contact-grid">
         <div class="whitepaper-prose">
@@ -40,15 +42,15 @@
             No sales theater. Tell us what your model breaks on and we send an unedited 10-minute video or voice slice plus JSONL schema inside 24 hours.
           </p>
           <p style="margin-block-start:28px;">
-            <strong style="display:block;font-family:var(--font-label);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--d-text-muted);margin-block-end:6px;">Direct email</strong>
-            <a href="mailto:founder@bharatfrontierlabs.com" style="font-family:var(--font-display);font-size:24px;color:#010101;text-decoration:none;">founder@bharatfrontierlabs.com</a>
+            <span class="direct-email-label">Direct email</span>
+            <a class="direct-email-link" href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>
           </p>
 
           <div class="kv-list" style="margin-block-start:32px;">
             <div class="kv-row"><span class="k">First reply</span><span class="v">&lt; 12 hours (PST / EST overlap)</span></div>
             <div class="kv-row"><span class="k">Raw sample</span><span class="v">10 unedited minutes, free</span></div>
             <div class="kv-row"><span class="k">Custom capture</span><span class="v">First drop in 10 days</span></div>
-            <div class="kv-row"><span class="k">Delivery</span><span class="v">AWS S3 &middot; GCS &middot; Azure</span></div>
+            <div class="kv-row"><span class="k">Delivery</span><span class="v">AWS S3, GCS, Azure</span></div>
           </div>
         </div>
 
@@ -58,12 +60,14 @@
 
             <div class="form-group">
               <label class="form-label" for="full-name">Your name</label>
-              <input class="form-input" id="full-name" name="full_name" type="text" autocomplete="name" required placeholder="Alex Rivera">
+              <input class="form-input" id="full-name" name="full_name" type="text" autocomplete="name" required aria-describedby="full-name-error" placeholder="Alex Rivera">
+              <p class="field-error" id="full-name-error" role="alert" hidden></p>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="work-email">Work email</label>
-              <input class="form-input" id="work-email" name="email" type="email" inputmode="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required placeholder="alex@ailab.com">
+              <input class="form-input" id="work-email" name="email" type="email" inputmode="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required aria-describedby="work-email-error" placeholder="alex@ailab.com">
+              <p class="field-error" id="work-email-error" role="alert" hidden></p>
             </div>
 
             <div class="form-group">
@@ -78,16 +82,16 @@
 
             <div class="form-group">
               <label class="form-label" for="brief">One line on what you need</label>
-              <textarea class="form-textarea" id="brief" name="brief" placeholder="Camera geometry, languages, volume, or target bucket format..."></textarea>
+              <textarea class="form-textarea" id="brief" name="brief" placeholder="Camera geometry, languages, volume, or target bucket format"></textarea>
             </div>
 
-            <button class="btn btn-cobalt" type="submit" style="inline-size:100%;">Prepare Brief for Founder &rarr;</button>
+            <button class="btn btn-cobalt" type="submit" style="inline-size:100%;">Prepare Sample Brief &rarr;</button>
           </form>
 
           <div id="sample-form-result" class="form-result-box" role="status" aria-live="polite" hidden>
-            <pre id="sample-brief-preview" style="margin:0 0 16px;padding:12px;background:#ffffff;border:1px solid var(--d-stroke);font-family:var(--font-label);font-size:12px;white-space:pre-wrap;overflow-x:auto;"></pre>
+            <pre id="sample-brief-preview" class="form-result-pre"></pre>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <a id="sample-mailto-link" class="btn btn-black" href="mailto:founder@bharatfrontierlabs.com">Open in Email &rarr;</a>
+              <a id="sample-mailto-link" class="btn btn-cobalt" href="mailto:founder@bharatfrontierlabs.com">Open in Email &rarr;</a>
               <button id="sample-copy-brief" class="btn btn-outline-dark" type="button" data-copy="" data-copy-label data-copy-toast="Brief copied.">Copy Brief</button>
             </div>
           </div>
@@ -96,9 +100,9 @@
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer is-compact">
     <div class="container">
-      <div class="footer-bottom" style="padding-block-start:0;">
+      <div class="footer-bottom">
         <span>copyright &copy; 2026 Bharat Frontier Labs.</span>
         <div class="footer-bottom-links">
           <a href="/datasets/">datasets</a>

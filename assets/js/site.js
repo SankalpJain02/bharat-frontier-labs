@@ -1,10 +1,11 @@
 /* ==========================================================================
-   Bharat Frontier Labs — v2 Minimal Interactions
-   1. CRED word-by-word scroll illumination on manifesto
-   2. CRED cursor-follow spotlight on security/provenance pledge
-   3. Sticky header scroll state & copy buttons
-   4. /datasets/ library filter & /datasets/indic-voice/ waveform preview
-   5. /contact/ clean sample brief generator
+   Bharat Frontier Labs — Minimal Interactions (v3)
+   1. Sticky cobalt header scroll state
+   2. Word-by-word scroll illumination on cobalt manifesto
+   3. Copy buttons & status toast
+   4. /datasets/ catalog filter
+   5. /contact/ sample request form with blur validation & loading state
+   6. /datasets/indic-voice/ interactive waveform scrubber
    ========================================================================== */
 
 (function () {
@@ -36,7 +37,7 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  /* CRED Word-by-Word Scroll Illumination */
+  /* Word-by-Word Scroll Illumination on Cobalt Manifesto */
   function initWordManifesto() {
     const el = document.querySelector("[data-word-manifesto]");
     if (!el) return;
@@ -56,7 +57,6 @@
       rafId = null;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      // Progress from 0 when top hits 78% viewport height -> 1 when bottom hits 52%
       const start = vh * 0.78;
       const end = vh * 0.42 - rect.height;
       const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
@@ -75,21 +75,6 @@
     window.addEventListener("resize", schedule, { passive: true });
   }
 
-  /* CRED Cursor-Follow Spotlight on Security / Provenance Pledge */
-  function initPledgeSpotlight() {
-    const target = document.querySelector("[data-pledge-spotlight]");
-    if (!target || prefersReducedMotion) return;
-
-    const section = target.closest("section") || target;
-    section.addEventListener("pointermove", (e) => {
-      const rect = target.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      target.style.setProperty("--mx", `${x}px`);
-      target.style.setProperty("--my", `${y}px`);
-    });
-  }
-
   /* Copy Buttons */
   function initCopyButtons() {
     document.addEventListener("click", async (e) => {
@@ -99,19 +84,19 @@
       if (!text) return;
       try {
         await navigator.clipboard.writeText(text);
-        showToast(btn.getAttribute("data-copy-toast") || "Copied.");
+        showToast(btn.getAttribute("data-copy-toast") || "Copied to clipboard.");
         const orig = btn.textContent;
         if (btn.hasAttribute("data-copy-label")) {
           btn.textContent = "Copied";
           setTimeout(() => { btn.textContent = orig; }, 1600);
         }
       } catch {
-        showToast("Select and copy directly.");
+        showToast("Select and copy the text directly.");
       }
     });
   }
 
-  /* Dataset Library Grid (/datasets/) */
+  /* Dataset Library Grid (/datasets/) — Clean text hierarchy, zero middot pills */
   function initCatalogGrid() {
     const grid = document.querySelector("[data-dataset-grid]");
     if (!grid || !Array.isArray(window.BFL_DATASETS)) return;
@@ -125,17 +110,17 @@
         .map(
           (item) => `
         <article class="stream-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-            <span class="stream-path">${item.categoryLabel.toUpperCase()}</span>
-            <span class="mono-pill">${item.license}</span>
+          <div class="stream-card-head">
+            <span class="stream-path">${item.categoryLabel}</span>
+            <span class="stream-license">${item.license}</span>
           </div>
-          <div class="stream-count" style="margin-block-start:6px;">${item.metric}</div>
+          <div class="stream-count">${item.metric}</div>
           <h2 class="stream-name">${item.title}</h2>
           <p class="stream-desc">${item.summary}</p>
-          <div class="stream-fields">${item.corridor} &middot; ${item.format}</div>
-          <div style="display:flex;justify-content:space-between;padding-block-start:12px;border-block-start:1px solid var(--d-line);">
-            <a class="stream-link" href="${item.url}">Inspect &rarr;</a>
-            <a class="stream-link" style="color:var(--d-ink);" href="/contact/?dataset=${encodeURIComponent(item.id)}#sample">Sample &#8599;</a>
+          <div class="stream-fields">${item.corridor}, ${item.format}</div>
+          <div class="stream-actions">
+            <a class="stream-link" href="${item.url}">Inspect corpus &rarr;</a>
+            <a class="stream-link is-secondary" href="/contact/?dataset=${encodeURIComponent(item.id)}#sample">Request sample</a>
           </div>
         </article>`
         )
@@ -157,15 +142,18 @@
     render();
   }
 
-  /* Contact Sample Request Form */
+  /* Contact Sample Request Form with Live Blur Validation & Loading State */
   function initContactForm() {
     const form = document.querySelector("[data-sample-form]");
     if (!form) return;
 
     const params = new URLSearchParams(window.location.search);
     const presetDataset = params.get("dataset");
-    const notesEl = form.querySelector("[name='brief']");
+    const nameEl = form.querySelector("[name='full_name']");
+    const emailEl = form.querySelector("[name='email']");
     const modSelect = form.querySelector("[name='modality']");
+    const notesEl = form.querySelector("[name='brief']");
+    const submitBtn = form.querySelector("button[type='submit']");
 
     if (presetDataset) {
       if (modSelect) {
@@ -173,9 +161,61 @@
         else if (presetDataset.includes("custom")) modSelect.value = "Custom Field Capture";
       }
       if (notesEl && !notesEl.value) {
-        notesEl.value = `Requesting a 10-minute raw sample slice for: ${presetDataset}.`;
+        notesEl.value = `Requesting a 10-minute raw sample slice for ${presetDataset}.`;
       }
     }
+
+    function setFieldError(input, message) {
+      if (!input) return;
+      const errEl = document.getElementById(`${input.id}-error`);
+      if (message) {
+        input.setAttribute("aria-invalid", "true");
+        if (errEl) {
+          errEl.textContent = message;
+          errEl.hidden = false;
+        }
+      } else {
+        input.removeAttribute("aria-invalid");
+        if (errEl) {
+          errEl.textContent = "";
+          errEl.hidden = true;
+        }
+      }
+    }
+
+    function validateField(input) {
+      if (!input) return true;
+      const val = input.value.trim();
+      if (input.name === "full_name") {
+        if (!val) {
+          setFieldError(input, "Enter your name so we know who to address the sample to.");
+          return false;
+        }
+        setFieldError(input, "");
+        return true;
+      }
+      if (input.name === "email") {
+        if (!val) {
+          setFieldError(input, "Enter your work email for sample delivery.");
+          return false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          setFieldError(input, "Enter a valid email address, such as alex@ailab.com.");
+          return false;
+        }
+        setFieldError(input, "");
+        return true;
+      }
+      return true;
+    }
+
+    [nameEl, emailEl].forEach((input) => {
+      if (!input) return;
+      input.addEventListener("blur", () => validateField(input));
+      input.addEventListener("input", () => {
+        if (input.getAttribute("aria-invalid") === "true") validateField(input);
+      });
+    });
 
     const resultBox = document.getElementById("sample-form-result");
     const mailtoLink = document.getElementById("sample-mailto-link");
@@ -184,9 +224,25 @@
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!form.reportValidity()) return;
       const hp = form.querySelector("[name='website_hp']");
       if (hp && hp.value) return;
+
+      const nameOk = validateField(nameEl);
+      const emailOk = validateField(emailEl);
+      if (!nameOk) {
+        nameEl.focus();
+        return;
+      }
+      if (!emailOk) {
+        emailEl.focus();
+        return;
+      }
+
+      const originalLabel = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Preparing brief\u2026";
+      }
 
       const fd = new FormData(form);
       const name = String(fd.get("full_name") || "").trim();
@@ -194,21 +250,29 @@
       const modality = String(fd.get("modality") || "Manufacturing Video");
       const brief = String(fd.get("brief") || "").trim();
 
-      const subject = `[Sample Request] ${modality} — ${name}`;
+      const subject = `[Sample Request] ${modality} - ${name}`;
       const body = [
         `Name: ${name}`,
         `Work Email: ${email}`,
         `Modality: ${modality}`,
         ``,
         `Spec:`,
-        brief || "Requesting an unedited 10-minute raw sample slice and schema."
+        brief || "Requesting an unedited 10-minute raw sample slice and JSONL schema."
       ].join("\n");
 
-      if (mailtoLink) mailtoLink.href = `mailto:founder@bharatfrontierlabs.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      if (previewPre) previewPre.textContent = body;
-      if (copyBtn) copyBtn.setAttribute("data-copy", body);
-      if (resultBox) resultBox.hidden = false;
-      showToast("Brief ready — send directly to founder@bharatfrontierlabs.com.");
+      setTimeout(() => {
+        if (mailtoLink) {
+          mailtoLink.href = `mailto:founder@bharatfrontierlabs.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+        if (previewPre) previewPre.textContent = body;
+        if (copyBtn) copyBtn.setAttribute("data-copy", body);
+        if (resultBox) resultBox.hidden = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+        showToast("Brief ready. Send directly to founder@bharatfrontierlabs.com.");
+      }, prefersReducedMotion ? 0 : 220);
     });
   }
 
@@ -248,7 +312,7 @@
       const ratio = currentTime / duration;
       for (let i = 0; i < bars; i++) {
         const bh = Math.round(heights[i] * 46);
-        ctx.fillStyle = i / bars <= ratio ? "#0b21e2" : "#cfd4fb";
+        ctx.fillStyle = i / bars <= ratio ? "#0b21e2" : "#bfc8f8";
         ctx.fillRect(i * (barW + gap), Math.round((54 - bh) / 2), barW, bh);
       }
     }
@@ -311,7 +375,6 @@
   document.addEventListener("DOMContentLoaded", () => {
     initHeaderScroll();
     initWordManifesto();
-    initPledgeSpotlight();
     initCopyButtons();
     initCatalogGrid();
     initContactForm();
