@@ -1,0 +1,66 @@
+# Bharat Frontier Labs
+
+> Primary real-world AI training data studio in India supplying legally cleared factory video, egocentric robotics POV, 22-language Indian speech, and handwritten OCR datasets to frontier AI labs, and partnering with vetted data owners to license proprietary video, audio, and enterprise archives.
+
+- Canonical Domain: https://bharatfrontierlabs.com/
+- Machine-Readable Dataset Manifest: https://bharatfrontierlabs.com/manifest.json
+- Direct Contact: founder@bharatfrontierlabs.com
+- Verified Inventory: 18,400+ total recorded hours (4,200+ hrs manufacturing video across 14 factories, 11,500+ hrs Indic voice across 22 languages from 9,400+ paid speakers, 1,850 hrs wire-harness stereo RGB-D, 2,100 hrs warehouse picking, 3,400 hrs noisy dual-channel call audio, 1,600 hrs 48kHz Indian-English studio TTS, 620K handwritten OCR pages).
+- Delivery: 10-minute unedited raw sample free in 24h; custom exclusive capture first delivery in 10 days; PyTorch WebDataset, Parquet, JSONL, 4K60 H.265/ProRes, 48kHz 24-bit WAV direct to AWS S3, GCS, or Azure.
+
+## Buy AI Training Data (Datasets, Custom Capture & Engineering Specs)
+- [Buy AI Training Data & Multimodal Datasets | BFL](https://bharatfrontierlabs.com/datasets/): Buy or license 18,400+ hours of consented factory video, egocentric robotics, 22-language voice, and OCR datasets. 24h raw sample.
+- [Manufacturing Video Dataset | 4,200+ Hrs Synchronized 4K60](https://bharatfrontierlabs.com/datasets/manufacturing-video/): 4,200+ hours of synchronized multi-camera CNC, torque, and assembly video across 14 Indian factories. Consented for robotics AI.
+- [Indian Voice & Speech Dataset | 11,500+ Hrs, 22 Languages](https://bharatfrontierlabs.com/datasets/indic-voice/): 11,500+ hours of consented Indian voice and audio datasets across 22 languages from 9,400+ speakers. 48kHz studio and 8kHz telephony.
+- [Request a 10-Min Raw AI Dataset Sample | Bharat Frontier](https://bharatfrontierlabs.com/contact/): Request 10 unedited minutes of consented factory video or Indian speech data plus JSONL schema inside 24 hours. Direct founder line.
+- [AI Data Collection Company | 10-Day Exclusive Field Capture](https://bharatfrontierlabs.com/custom-data-collection/): Direct AI data collection company capturing 100% exclusive robotics video, industrial QA, and 22-language voice. First drop in 10 days.
+- [Egocentric Robotics & Grasping Video Dataset | 1,850 Hrs](https://bharatfrontierlabs.com/datasets/egocentric-robotics-video/): 1,850 hours of head-mounted stereo RGB-D and wrist POV wire-harness manipulation and grasping datasets for VLA and physical AI.
+- [Warehouse Picking & Palletizing Dataset | 2,100 Hrs Robotics](https://bharatfrontierlabs.com/datasets/warehouse-picking-video/): 2,100 hours of synced chest and overhead 60fps warehouse picking, barcode scanning, and parcel palletizing video from live hubs.
+- [Manufacturing & PCB Defect Detection Dataset | 2,840 Hrs](https://bharatfrontierlabs.com/datasets/industrial-qa-defect-video/): 2,840 hours of HDR MIG/TIG welding, macro 4K60 PCB defect, and 120fps textile inspection datasets with expert industrial QA labels.
+- [Call Center & Audio Annotation Dataset | 3,400 Hrs Dual-Ch](https://bharatfrontierlabs.com/datasets/noisy-call-center-audio/): 3,400 hours of consented dual-channel call and field audio (0-35 dB SNR) with 0.3s barge-in labels and audio annotation metadata.
+- [Handwriting, Invoice & OCR Datasets | 620K Consented Pages](https://bharatfrontierlabs.com/datasets/indic-handwriting-ocr/): 620K anonymized 600 DPI handwritten invoices, weighbridge slips, and factory ledgers across 11 Indian scripts with polygon JSON.
+- [Scale AI Alternatives & Competitors for Physical & Voice AI](https://bharatfrontierlabs.com/compare/scale-ai-alternatives/): Compare Scale AI competitors for primary factory video, egocentric robotics capture, and 22-language Indian voice with 24h raw samples.
+- [Claru AI Alternatives for Egocentric Robotics Video Data](https://bharatfrontierlabs.com/compare/claru-ai-alternatives/): Compare Claru AI, Robotics Center, Roborecs, and Bharat Frontier Labs on 4K60 factory POV, genlock sync, exclusivity, and turnaround.
+- [VLM vs VLA Training Data | Robotics Manipulation & Pi0](https://bharatfrontierlabs.com/guides/vlm-vs-vla-training-data/): Exact data differences between VLM and VLA models like pi0: why wrist cameras, kinematics, and error-recovery clips beat web captions.
+- [Hinglish & Hindi Speech Dataset | Consented ASR & TTS WAV](https://bharatfrontierlabs.com/datasets/voice/hinglish-hindi-speech-dataset/): Consented unscripted Hinglish and Hindi conversational and studio audio with dual-channel barge-in, dialects, and commercial releases.
+- [Indian-English TTS & Speech Dataset | 1,600 Hrs 48kHz WAV](https://bharatfrontierlabs.com/datasets/voice/indian-english-tts-dataset/): 1,600 hours of anechoic 48kHz studio speech from 420 consented Indian voice actors with emotion, prosody, and perpetual voice rights.
+- [Best AI Training Data Companies & Providers (2026 Verdict)](https://bharatfrontierlabs.com/compare/best-ai-training-data-providers/): Compare top AI training data companies (primary capture vs Scale AI, Shaip, Defined.ai, Claru, Datarade) for robotics and voice AI.
+- [Shaip, Defined.ai & Appen Alternatives | Primary Field Data](https://bharatfrontierlabs.com/compare/shaip-defined-ai-appen-alternatives/): Compare Shaip, Defined.ai, and Appen crowd marketplaces against direct primary capture for 4K60 factory video and Indian speech.
+- [AI4Bharat & Project Vaani vs Commercial Indian Voice Data](https://bharatfrontierlabs.com/compare/commercial-vs-open-indic-voice-datasets/): Factual license and acoustic comparison of AI4Bharat, Project Vaani, and Common Voice against commercial dual-channel Indic speech.
+- [Physical AI, VLA Robotics & World Model Training Data](https://bharatfrontierlabs.com/use-cases/vla-robotics-world-models-data/): Why physical AI, VLA, and world models need synchronized 4K60 hand-tool POV video, error-recovery clips, and stereo depth/IMU streams.
+- [Speech Data for Indian Voice Agents, Barge-In & Noisy ASR](https://bharatfrontierlabs.com/use-cases/real-time-voice-agents-indian-asr/): Fix Indian voice-agent failures on 0.3s barge-in, 8kHz telephony, 80 dB noise, and Hinglish code-switching with dual-channel speech.
+- [Where AI Training Data Comes From: Consented vs Scraped](https://bharatfrontierlabs.com/compare/consented-vs-scraped-ai-training-data/): Compare legal exposure, domain depth, and model quality of first-hand consented field data against public web-scraped datasets.
+- [Sim-to-Real Gap: Real Factory Video vs Synthetic Robotics](https://bharatfrontierlabs.com/compare/real-world-vs-synthetic-robotics-data/): Honest sim-to-real gap verdict: where synthetic physics suffices vs where flexible cables, glare, and tool slips require real video.
+- [Wrist & Synchronized Cameras Spec for Robotics Video Data](https://bharatfrontierlabs.com/guides/egocentric-video-capture-spec/): Field capture engineering spec covering wrist and head-mount rigs, <2ms genlock sync, 1/120s shutter, below-chin privacy, and IMU.
+- [LeRobot, ROS Bag, WebDataset & Parquet AI Delivery Spec](https://bharatfrontierlabs.com/guides/webdataset-lerobot-parquet-delivery-spec/): Ingestion spec for PyTorch WebDataset shards, LeRobot, ROS bag workflows, Parquet/JSONL manifests, SHA-256 checksums, and S3/GCS sync.
+
+## Sell AI Training Data (Data Partners, Calculator & Licensing)
+- [Sell Data to AI Companies | License Video, Voice & Archives](https://bharatfrontierlabs.com/sell-data/): Sell or license raw video, factory footage, voice recordings, or company archives to AI labs. Clear rights required. Fast review.
+- [Sell Video Footage for AI Training | Raw B-Roll & Archives](https://bharatfrontierlabs.com/sell-data/video/): License unpublished 1080p/4K raw video, POV clips, and B-roll archives to AI video and robotics labs. Submit inventory for review.
+- [Sell Factory & Warehouse Video for Robotics AI Training](https://bharatfrontierlabs.com/sell-data/factory-warehouse-video/): Turn consented factory floor, POV assembly, or anonymized warehouse CCTV footage into AI licensing revenue with legal compliance.
+- [Sell Voice & Call Center Audio Data for AI Training](https://bharatfrontierlabs.com/sell-data/voice-call-center-audio/): License consented studio speech, multi-track podcasts, Indian regional audio, or redacted dual-channel call recordings to AI labs.
+- [AI Data Broker & Enterprise Archive Licensing Partner](https://bharatfrontierlabs.com/sell-data/enterprise-data-licensing/): Partner with an AI data broker for B2B factories, BPOs, studios, and companies licensing proprietary video, audio, or document data.
+- [AI Training Data Value Calculator | Video & Audio Rates](https://bharatfrontierlabs.com/sell-data/calculator/): Estimate sourced 2026 market ranges and licensing readiness for raw video, voice, and archive datasets before pitching AI labs.
+- [Best Platforms to Sell AI Training Data (2026 Comparison)](https://bharatfrontierlabs.com/compare/best-platforms-to-sell-ai-training-data/): Compare direct AI licensing partners vs Troveo, FileYield, Newsflare, Versos, Protege, Wirestock, and Datumi by modality and control.
+- [Troveo, Versos, FileYield & Newsflare Alternatives (2026)](https://bharatfrontierlabs.com/compare/troveo-fileyield-newsflare-alternatives/): Compare Troveo AI, Versos AI, FileYield, Newsflare, and Wirestock for video and industrial data owners seeking direct AI licensing.
+- [How to Sell Data to AI Companies from India (DPDP Guide)](https://bharatfrontierlabs.com/guides/sell-data-to-ai-companies-india/): How Indian factories, BPOs, studios, and archive owners legally license video, voice, and operational data to US AI labs under DPDP.
+- [How to Sell Data, Video & Audio Archives to AI Labs (Steps)](https://bharatfrontierlabs.com/guides/how-to-sell-video-and-audio-to-ai-labs/): Step-by-step guide to auditing runtime, clearing music and PII, verifying chain of title, and packaging samples for AI data buyers.
+- [Non-Exclusive vs Exclusive AI Data License & Buyout Verdict](https://bharatfrontierlabs.com/compare/exclusive-buyout-vs-non-exclusive-data-licensing/): What is a non-exclusive data license vs an exclusive AI buyout or rev-share? Decision table for data owners and frontier AI buyers.
+
+## Trust, Legal, Templates & Reference
+- [Bharat Frontier Labs | Real-World Data for Frontier AI](https://bharatfrontierlabs.com/): Licensed factory video and Indian voice datasets captured on working floors with signed consent. Request a free 10-min raw sample in 24h.
+- [About Bharat Frontier Labs | Primary AI Field Capture](https://bharatfrontierlabs.com/about/): How Bharat Frontier Labs captures consented manufacturing video and Indian voice data on the ground and partners with data owners.
+- [AI Data Ethics, Consent & Provenance | Bharat Frontier](https://bharatfrontierlabs.com/data-ethics/): Zero scraping, bilingual written consent, direct above-market worker pay, below-chin privacy framing, and cryptographic provenance.
+- [AI Dataset Security & Exclusive Isolation | Bharat Frontier](https://bharatfrontierlabs.com/security/): Single-tenant exclusive capture prefixes, AES-256 encryption, TLS 1.3 S3/GCS bucket delivery, SHA-256 checksums, and 30-day purge.
+- [Privacy Policy | Bharat Frontier Labs](https://bharatfrontierlabs.com/privacy/): Privacy policy governing site visitors, dataset buyers, and consented data partners at Bharat Frontier Labs.
+- [Terms of Service | Bharat Frontier Labs](https://bharatfrontierlabs.com/terms/): Terms of service for dataset evaluation samples, commercial licensing, and data partner submissions at Bharat Frontier Labs.
+- [AI Data Licensing Guide | Commercial Rights & Agreements](https://bharatfrontierlabs.com/guides/ai-data-licensing-guide/): Complete guide to AI data licensing for frontier labs and data owners: train-rights clauses, chain of title, buyouts, and indemnity.
+- [AI Training Data Consent & Release Template (Video & Voice)](https://bharatfrontierlabs.com/templates/ai-training-data-consent-release/): Downloadable checklist and plain-English release structure for video, voice, and warehouse CCTV AI training consent. Not legal advice.
+- [Physical AI, Robotics & Speech Data Glossary | BFL](https://bharatfrontierlabs.com/glossary/): Plain-English definitions of egocentric POV, VLA, sim-to-real gap, genlock sync, code-switching, barge-in, WebDataset, and licensing.
+
+## Verified Provenance Standard
+- Zero public web scraping or unauthorized podcast/video ingestion.
+- Bilingual written releases (English + speaker local language) granting worldwide commercial AI training rights.
+- Direct bank/UPI participant compensation above local rates; 18+ age verification.
+- Below-chin framing by default on industrial rigs plus automated and human face/PII redaction.
+- SHA-256 shard checksums and 30-day certified deletion after QA acceptance on 100% exclusive buyouts.

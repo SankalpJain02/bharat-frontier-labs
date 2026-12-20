@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b21e2">
+  <title>Sim-to-Real Gap: Real Factory Video vs Synthetic Robotics</title>
+  <meta name="description" content="Honest sim-to-real gap verdict: where synthetic physics suffices vs where flexible cables, glare, and tool slips require real video.">
+  <link rel="canonical" href="https://bharatfrontierlabs.com/compare/real-world-vs-synthetic-robotics-data/">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Sim-to-Real Gap: Real Factory Video vs Synthetic Robotics">
+  <meta property="og:description" content="Honest sim-to-real gap verdict: where synthetic physics suffices vs where flexible cables, glare, and tool slips require real video.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bharatfrontierlabs.com/compare/real-world-vs-synthetic-robotics-data/">
+  <meta property="og:image" content="https://bharatfrontierlabs.com/assets/images/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sim-to-Real Gap: Real Factory Video vs Synthetic Robotics">
+  <meta name="twitter:description" content="Honest sim-to-real gap verdict: where synthetic physics suffices vs where flexible cables, glare, and tool slips require real video.">
+  <meta name="twitter:image" content="https://bharatfrontierlabs.com/assets/images/og-card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/seo-pages.css">
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1925860675513961');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1925860675513961&ev=PageView&noscript=1" alt=""></noscript>
+  <!-- End Meta Pixel Code -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bharatfrontierlabs.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://bharatfrontierlabs.com/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Real-World vs Synthetic Robotics Data",
+      "item": "https://bharatfrontierlabs.com/compare/real-world-vs-synthetic-robotics-data/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Sim-to-Real Gap: Real Factory Video vs Synthetic Robotics",
+  "description": "Honest sim-to-real gap verdict: where synthetic physics suffices vs where flexible cables, glare, and tool slips require real video.",
+  "url": "https://bharatfrontierlabs.com/compare/real-world-vs-synthetic-robotics-data/",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Organization",
+    "name": "Bharat Frontier Labs Field & Data Engineering Team",
+    "url": "https://bharatfrontierlabs.com/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Bharat Frontier Labs",
+    "url": "https://bharatfrontierlabs.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://bharatfrontierlabs.com/assets/images/og-card.png"
+    }
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can synthetic robotics data completely replace real-world factory video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet for contact-rich industrial tasks. Synthetic physics handles rigid-body pick-and-place and camera randomization well, but real factory video is still needed to bridge the sim-to-real gap on flexible cables, specular metal glare, oily friction, and authentic error recovery."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do simulators struggle with reflective metal and machined parts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Machined aluminum, stainless steel, and coolant-coated housings create shifting specular reflections and depth-sensor dropouts that synthetic ray-tracers rarely reproduce with real lens noise and industrial LED flicker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much real-world video does a team need alongside synthetic pretraining?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That depends on task complexity and embodiment. Many labs pair large synthetic pretraining runs with hundreds to low thousands of hours of synchronized real manipulation video focused specifically on high-failure contact phases."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Bharat Frontier Labs apply synthetic augmentation to its industrial datasets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All 18,400+ hours across our manufacturing, robotics, QA, and voice corpora are 100% authentic field and studio recordings with zero synthetic augmentation baked into the raw masters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we collect real video targeting the exact objects where our simulator fails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Send us your failure taxonomy and camera geometry; our custom field capture teams configure rigs and ship first exclusive footage in 10 days."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/" aria-label="Bharat Frontier Labs home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2V26M3 8.3L25 19.7M25 8.3L3 19.7" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+          <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+        </svg>
+        <span>bharat frontier</span>
+      </a>
+      <div class="cred-nav-box">
+        <a class="cred-nav-secondary" href="/sell-data/">Sell Data</a>
+        <a class="cred-nav-cta" href="/contact/#sample">Request Sample</a>
+        <button class="cred-menu-trigger" type="button" popovertarget="concierge-menu" popovertargetaction="toggle" aria-controls="concierge-menu" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5.5h16M2 10h16M2 14.5h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="concierge-menu" class="concierge-drawer" popover="auto" aria-label="Site navigation">
+    <div class="concierge-inner">
+      <div class="concierge-top">
+        <a class="site-logo" href="/"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2V26M3 8.3L25 19.7M25 8.3L3 19.7" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+          <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+        </svg><span>bharat frontier</span></a>
+        <button class="concierge-close" type="button" popovertarget="concierge-menu" popovertargetaction="hide" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="concierge-grid">
+        <ul class="concierge-links">
+          <li><a href="/">home</a></li>
+          <li><a href="/datasets/">buy datasets (12)</a></li>
+          <li><a href="/custom-data-collection/">custom capture</a></li>
+          <li><a href="/sell-data/">sell data to AI</a></li>
+          <li><a href="/sell-data/calculator/">data value calculator</a></li>
+          <li><a href="/about/">about</a></li>
+          <li><a href="/contact/#sample">request a sample</a></li>
+        </ul>
+        <div class="concierge-meta">
+          <div class="concierge-meta-block">
+            <strong>Direct Founder Line</strong>
+            <a href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>
+          </div>
+          <div class="concierge-meta-block">
+            <strong>Guides &amp; Legal</strong>
+            <div class="concierge-sublinks">
+              <a href="/guides/ai-data-licensing-guide/">data licensing</a>
+              <a href="/templates/ai-training-data-consent-release/">consent template</a>
+              <a href="/glossary/">glossary</a>
+              <a href="/data-ethics/">data ethics</a>
+              <a href="/security/">security</a>
+              <a href="/manifest.json">manifest.json</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="concierge-foot">recorded by us. never scraped. built for buyers and data partners.</div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="section-blue hatched-rails hero-seo">
+      <canvas class="pixel-cloud-canvas" data-seed="52" data-cell="8" aria-hidden="true"></canvas>
+      <div class="section-inner">
+        <div class="container">
+          <nav class="breadcrumb-mono" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/datasets/">Datasets</a> / <strong>Real-World vs Synthetic Robotics Data</strong></nav>
+          <h1 class="seo-h1">Closing the sim-to-real gap: real factory video vs synthetic data <span class="corner-frame"><svg class="corner-plus tl" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus tr" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus bl" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus br" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>sim-to-real</span></h1>
+          <p class="seo-hero-sub">An engineering verdict on where physics simulation and synthetic randomization win on cost and speed, versus where deformable cables, metallic glare, and tool slips require real factory capture.</p>
+          <div class="dataset-hero-actions">
+            <a class="btn btn-white" href="/contact/?dataset=manufacturing-video#sample">Request Real Factory Slice &rarr;</a>
+            <a class="btn btn-outline-white" href="/custom-data-collection/">Scope Custom Capture</a>
+          </div>
+          <div class="dataset-hero-meta">Grounded in 4,200+ hrs live factory video, 1,850 hrs stereo RGB-D cable routing, and 2,840 hrs industrial QA defects.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-wave-wrap" aria-hidden="true">
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#0b21e2" data-bottom="#ffffff" data-solid-edge="top" data-seed="7" data-scatter="0.5"></canvas>
+    </div>
+
+    <section class="section-white" style="padding-block: 0; border-block-end: 1px solid var(--line);">
+      <div class="container">
+        <div class="kpi-strip">
+          <div>
+            <div class="kpi-num">4,200+ Hrs</div>
+            <div class="kpi-desc">Live 4K60 factory video across 14 working Indian plants</div>
+          </div>
+          <div>
+            <div class="kpi-num">1,850 Hrs</div>
+            <div class="kpi-desc">Real deformable cable routing &amp; bimanual grasping (RGB-D)</div>
+          </div>
+          <div>
+            <div class="kpi-num">2,840 Hrs</div>
+            <div class="kpi-desc">HDR welding, macro PCB defects &amp; 120fps textile anomalies</div>
+          </div>
+          <div>
+            <div class="kpi-num">Zero Synth</div>
+            <div class="kpi-desc">100% unedited physical floor physics, zero CGI augmentation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="seo-content-section">
+      <div class="container">
+        <div class="geo-top-stack">
+          <div class="tldr-box">
+            <div class="tldr-label">TL;DR: Honest Sim-to-Real Gap Verdict</div>
+            <p><strong>Verdict:</strong> Do not treat real-world video and synthetic data as mutually exclusive. Use physics simulation for rapid domain randomization, rigid-body kinematic sweeps, exact 3D ground-truth states, and dangerous failure stress tests. Use real factory video to close the sim-to-real gap where simulators routinely break down: deformable wire assemblies and fabrics, specular reflective aluminum glare, coolant sheen, HDR weld arcs, micro-defect surface textures, and unscripted human tool-slip recovery.</p>
+          </div>
+          <div class="answer-first">
+            <div class="answer-first-label">Direct Answer</div>
+            <p>The sim-to-real gap is the drop in accuracy and grasp reliability that occurs when a robotics policy trained in synthetic simulation meets messy real-world physics, lighting, and friction. While synthetic simulation wins on rapid domain randomization and zero-risk failure sweeps, closing the sim-to-real gap on flexible cables, specular metal glare, oily tool slips, and micro-defects requires real factory video and sensor streams.</p>
+          </div>
+        </div>
+
+        <div class="seo-layout">
+          <article class="seo-article">
+<h2>Where Simulation Wins vs Where Real Factory Video Wins</h2>
+            <p>Physics engines such as Isaac Sim, MuJoCo, and Genesis keep improving every quarter, yet industrial deployment teams still hit stubborn transfer ceilings on real shop floors. The comparison table below separates tasks where synthetic data already carries most of the load from physical regimes where real capture remains irreplaceable.</p>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Robotics / Vision Dimension</th>
+                    <th>Where Synthetic Simulation Wins</th>
+                    <th>Where Real Factory Video Wins</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-primary">Domain Randomization &amp; Pose Sweeps</td>
+                    <td>Generates millions of randomized camera extrinsics, object poses, and rigid-body placements overnight</td>
+                    <td>Slower and costlier per camera-angle sweep; physical rig setup required</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Deformable Cables, Fabrics &amp; Polybags</td>
+                    <td>Approximate finite-element meshes struggle with kinking, spring-back, and multi-strand friction</td>
+                    <td>Captures true buckling, slack loops, zip-tie tension, and bimanual cable insertion across <a href="/datasets/egocentric-robotics-video/">1,850 hrs of stereo RGB-D footage</a></td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Reflective Metal, Oil &amp; Extreme HDR</td>
+                    <td>Ray-traced shaders under-model coolant droplets, brushed aluminum specular bloom, and arc-weld glare</td>
+                    <td>Real optics record genuine lens flare, machined surface sheen, and 12-bit ND-filtered welding arcs</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Tool Slip &amp; Error-Recovery Physics</td>
+                    <td>Great for unsafe collision limits and deliberate drop-test sweeps without breaking equipment</td>
+                    <td>Real operators reveal subtle tactile micro-corrections, burr rework, and cross-threaded fastener recovery</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Industrial Surface &amp; Micro-Defects</td>
+                    <td>Procedural scratch overlays look repetitive and trigger brittle vision classifiers in production</td>
+                    <td>Authentic cold solder joints, loom thread breaks, and weld porosity captured across <a href="/datasets/industrial-qa-defect-video/">2,840 hrs of industrial QA video</a></td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">3D Ground-Truth Labels</td>
+                    <td>Exact noise-free 6-DoF object poses, segmentation masks, and depth maps at zero labeling cost</td>
+                    <td>Requires calibrated multi-camera rigs (&lt;2ms sync), wrist IMU, and human-verified keypoint/state QA</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>Four Specific Factory Physics Regimes That Break Pure Simulation</h2>
+            <p>When ML leads inspect why a policy scored 96% in simulation and stalled below 55% on a pilot cell, four recurring physical discrepancies appear:</p>
+            <ol>
+              <li><strong>Non-rigid multi-strand cable routing:</strong> Thin insulated wires twist, snag on bracket edges, and spring back asymmetrically depending on temperature and jacket wear. Real bimanual recordings show how human fingers pin slack with one palm while seating a connector with the other.</li>
+              <li><strong>Specular aluminum and machined steel glare:</strong> Freshly milled CNC housings reflect overhead bay LEDs and coolant films across changing wrist angles. Stereo depth sensors and RGB encoders trained only on clean matte CAD meshes misread bright specular highlights as edges or holes.</li>
+              <li><strong>Micro-slip and compliance recovery:</strong> When a pneumatic torque driver cams out or a caliper jaw seats slightly crooked against a burr, skilled operators pause, adjust grip compliance, and re-seat the tool inside 400 milliseconds. Simulators rarely synthesize realistic friction-induced micro-slips and human compliance responses.</li>
+              <li><strong>Long-tail industrial defect variation:</strong> Real factory rejection rates come from messy combinations of lighting shadow, flux residue, heat discoloration, and subtle warp that synthetic defect generators miss.</li>
+            </ol>
+
+            <h2>What Hybrid Data Ratio Works Best for Physical AI Teams?</h2>
+            <p>High-performing robotics teams use simulation and real field video together instead of choosing one camp. Start in simulation to validate kinematics, explore task geometry, and stress-test rare safety boundaries. Then ground your visual backbone and policy with targeted real-world footage from live industrial environments, such as our <a href="/datasets/manufacturing-video/">4,200+ hour synchronized manufacturing video corpus</a>, designed specifically for <a href="/use-cases/vla-robotics-world-models-data/">VLA robotics and physical world model training</a>.</p>
+            <p>When your pilot reveals a specific failure mode (for example, reflective stainless sub-assemblies or multi-layer pouch picking), commission a focused real-world capture sprint rather than rewriting complex custom physics shaders for months. Our <a href="/custom-data-collection/">custom field data collection service</a> deploys calibrated crews and delivers first real footage in 10 days. To inspect raw real-world floor physics on your own pipeline first, <a href="/contact/?dataset=manufacturing-video#sample">request a free 10-minute unedited manufacturing slice</a> delivered within 24 hours.</p>
+
+            <div class="tradeoff-box">
+              <div class="tradeoff-title">Honest Tradeoffs: When You Should Stick With Synthetic Data First</div>
+              <ul>
+                <li><strong>Early architecture search and reward debugging:</strong> Do not spend field-capture budget while your policy architecture, observation space, or controller frequency is still changing weekly. Iterate in simulation first.</li>
+                <li><strong>Hazardous or destructive failure testing:</strong> High-speed robot collisions, dropped heavy payloads, and thermal runaway scenarios belong in physics simulators where resets cost pennies and nobody gets hurt.</li>
+                <li><strong>Dense pixel-perfect 3D segmentation at massive scale:</strong> If a sub-task strictly needs millions of exact 6-DoF mesh masks across rigid matte boxes, synthetic pipelines remain far cheaper per labeled frame than real annotation.</li>
+              </ul>
+            </div>
+        <section class="seo-faq-section" id="faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>Can synthetic robotics data completely replace real-world factory video?</summary>
+            <div class="faq-item-body"><p>Not yet for contact-rich industrial tasks. Synthetic physics handles rigid-body pick-and-place and camera randomization well, but real factory video is still needed to bridge the sim-to-real gap on flexible cables, specular metal glare, oily friction, and authentic error recovery.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Why do simulators struggle with reflective metal and machined parts?</summary>
+            <div class="faq-item-body"><p>Machined aluminum, stainless steel, and coolant-coated housings create shifting specular reflections and depth-sensor dropouts that synthetic ray-tracers rarely reproduce with real lens noise and industrial LED flicker.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How much real-world video does a team need alongside synthetic pretraining?</summary>
+            <div class="faq-item-body"><p>That depends on task complexity and embodiment. Many labs pair large synthetic pretraining runs with hundreds to low thousands of hours of synchronized real manipulation video focused specifically on high-failure contact phases.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Does Bharat Frontier Labs apply synthetic augmentation to its industrial datasets?</summary>
+            <div class="faq-item-body"><p>No. All 18,400+ hours across our manufacturing, robotics, QA, and voice corpora are 100% authentic field and studio recordings with zero synthetic augmentation baked into the raw masters.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can we collect real video targeting the exact objects where our simulator fails?</summary>
+            <div class="faq-item-body"><p>Yes. Send us your failure taxonomy and camera geometry; our custom field capture teams configure rigs and ship first exclusive footage in 10 days.</p></div>
+          </details>
+          </div>
+        </section>
+            <div class="author-stamp">
+              <span><strong>Authored &amp; verified by:</strong> Bharat Frontier Labs Field &amp; Data Engineering Team</span>
+              <span><strong>Standard:</strong> Provenance v2.0 &middot; Updated 2026-12-20</span>
+            </div>
+          </article>
+
+          <aside class="seo-sidebar" aria-label="Key details and action">
+            <div class="sidebar-card is-cobalt">
+              <div class="sidebar-eyebrow">Real Floor Physics</div>
+              <h2 class="sidebar-title">Test real vs sim on your model</h2>
+              <p class="sidebar-desc">Pull 10 unedited minutes of synchronized 4K60 factory video (zero synthetic augmentation) inside 24 hours.</p>
+              <a class="btn btn-cobalt" href="/contact/?dataset=manufacturing-video#sample">Request Factory Sample &rarr;</a>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-eyebrow">Verified Specs</div>
+              <div class="kv-list">
+              <div class="kv-row"><span class="k">Manufacturing Video</span><span class="v">4,200+ Hrs (14 Factories)</span></div>
+              <div class="kv-row"><span class="k">Deformable RGB-D</span><span class="v">1,850 Hrs (Manesar/Chennai)</span></div>
+              <div class="kv-row"><span class="k">Industrial QA</span><span class="v">2,840 Hrs (Weld/PCB/Textile)</span></div>
+              <div class="kv-row"><span class="k">Custom Sprint</span><span class="v">10 Days to First Delivery</span></div>
+              </div>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-eyebrow">Connected Pages</div>
+              <ul class="sidebar-links">
+              <li><a href="/datasets/manufacturing-video/">Manufacturing Video Dataset</a></li>
+              <li><a href="/datasets/egocentric-robotics-video/">Egocentric Robotics &amp; Grasping Video Dataset</a></li>
+              <li><a href="/datasets/industrial-qa-defect-video/">Manufacturing &amp; PCB Defect Detection Dataset</a></li>
+              <li><a href="/use-cases/vla-robotics-world-models-data/">Physical AI, VLA Robotics &amp; World Model Training Data</a></li>
+              <li><a href="/custom-data-collection/">AI Data Collection Company</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-section" aria-labelledby="related-heading">
+      <div class="container">
+        <h2 id="related-heading" class="section-h2" style="font-size:clamp(28px,3.2vw,42px);">related specifications &amp; guides.</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/datasets/manufacturing-video/">
+            <span class="related-tag">BUY / DATASET SPOKE</span>
+            <h3 class="related-title">Manufacturing Video Dataset</h3>
+            <p class="related-desc">4,200+ hours of synchronized multi-camera CNC, torque, and assembly video across 14 Indian factories. Consented for robotics AI.</p>
+          </a>
+          <a class="related-card" href="/datasets/egocentric-robotics-video/">
+            <span class="related-tag">BUY / DATASET SPOKE</span>
+            <h3 class="related-title">Egocentric Robotics &amp; Grasping Video Dataset</h3>
+            <p class="related-desc">1,850 hours of head-mounted stereo RGB-D and wrist POV wire-harness manipulation and grasping datasets for VLA and physical AI.</p>
+          </a>
+          <a class="related-card" href="/datasets/industrial-qa-defect-video/">
+            <span class="related-tag">BUY / DATASET SPOKE</span>
+            <h3 class="related-title">Manufacturing &amp; PCB Defect Detection Dataset</h3>
+            <p class="related-desc">2,840 hours of HDR MIG/TIG welding, macro 4K60 PCB defect, and 120fps textile inspection datasets with expert industrial QA labels.</p>
+          </a>
+          <a class="related-card" href="/use-cases/vla-robotics-world-models-data/">
+            <span class="related-tag">BUY / USE CASE</span>
+            <h3 class="related-title">Physical AI, VLA Robotics &amp; World Model Training Data</h3>
+            <p class="related-desc">Why physical AI, VLA, and world models need synchronized 4K60 hand-tool POV video, error-recovery clips, and stereo depth/IMU streams.</p>
+          </a>
+          <a class="related-card" href="/custom-data-collection/">
+            <span class="related-tag">BUY / COMMERCIAL SERVICE</span>
+            <h3 class="related-title">AI Data Collection Company</h3>
+            <p class="related-desc">Direct AI data collection company capturing 100% exclusive robotics video, industrial QA, and 22-language voice. First drop in 10 days.</p>
+          </a>
+          <a class="related-card" href="/contact/?dataset=manufacturing-video#sample">
+            <span class="related-tag">BUY / CONVERSION PAGE</span>
+            <h3 class="related-title">Request a 10-Min Raw AI Dataset Sample</h3>
+            <p class="related-desc">Request 10 unedited minutes of consented factory video or Indian speech data plus JSONL schema inside 24 hours. Direct founder line.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-wave-wrap" aria-hidden="true">
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#f5f7ff" data-bottom="#07169e" data-solid-edge="bottom" data-seed="83" data-scatter="0.5"></canvas>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div>
+            <a class="site-logo" href="/">
+              <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+              </svg>
+              <span>bharat frontier</span>
+            </a>
+            <br>
+            <a class="footer-founder-line" href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>
+          </div>
+          <div class="footer-stamp">
+            <strong>recorded by us. never scraped.</strong>
+            <span>Consented real-world factory video, robotics POV, and 22-language Indian voice datasets for frontier AI labs and vetted data partners.</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Buy AI Data</h2>
+          <ul class="footer-links">
+            <li><a href="/datasets/">all 12 datasets</a></li>
+            <li><a href="/datasets/manufacturing-video/">manufacturing video</a></li>
+            <li><a href="/datasets/egocentric-robotics-video/">egocentric robotics</a></li>
+            <li><a href="/datasets/indic-voice/">indic voice (22 langs)</a></li>
+            <li><a href="/datasets/indic-handwriting-ocr/">handwriting &amp; OCR</a></li>
+            <li><a href="/custom-data-collection/">custom capture</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Sell AI Data</h2>
+          <ul class="footer-links">
+            <li><a href="/sell-data/">sell data to AI labs</a></li>
+            <li><a href="/sell-data/video/">sell video footage</a></li>
+            <li><a href="/sell-data/factory-warehouse-video/">factory &amp; warehouse video</a></li>
+            <li><a href="/sell-data/voice-call-center-audio/">voice &amp; call audio</a></li>
+            <li><a href="/sell-data/enterprise-data-licensing/">enterprise data broker</a></li>
+            <li><a href="/sell-data/calculator/">data value calculator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Guides &amp; Trust</h2>
+          <ul class="footer-links">
+            <li><a href="/guides/ai-data-licensing-guide/">AI data licensing guide</a></li>
+            <li><a href="/templates/ai-training-data-consent-release/">consent release template</a></li>
+            <li><a href="/compare/best-ai-training-data-providers/">top AI data providers</a></li>
+            <li><a href="/glossary/">AI data glossary</a></li>
+            <li><a href="/data-ethics/">data ethics</a></li>
+            <li><a href="/security/">security</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>copyright &copy; 2026 Bharat Frontier Labs.</span>
+        <div class="footer-bottom-links">
+          <a href="/about/">about</a>
+          <a href="/contact/#sample">request sample</a>
+          <a href="/privacy/">privacy</a>
+          <a href="/terms/">terms</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/pixel-canvas.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

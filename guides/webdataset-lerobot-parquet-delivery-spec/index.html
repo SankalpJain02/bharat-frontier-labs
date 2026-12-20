@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b21e2">
+  <title>LeRobot, ROS Bag, WebDataset &amp; Parquet AI Delivery Spec</title>
+  <meta name="description" content="Ingestion spec for PyTorch WebDataset shards, LeRobot, ROS bag workflows, Parquet/JSONL manifests, SHA-256 checksums, and S3/GCS sync.">
+  <link rel="canonical" href="https://bharatfrontierlabs.com/guides/webdataset-lerobot-parquet-delivery-spec/">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="LeRobot, ROS Bag, WebDataset &amp; Parquet AI Delivery Spec">
+  <meta property="og:description" content="Ingestion spec for PyTorch WebDataset shards, LeRobot, ROS bag workflows, Parquet/JSONL manifests, SHA-256 checksums, and S3/GCS sync.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bharatfrontierlabs.com/guides/webdataset-lerobot-parquet-delivery-spec/">
+  <meta property="og:image" content="https://bharatfrontierlabs.com/assets/images/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LeRobot, ROS Bag, WebDataset &amp; Parquet AI Delivery Spec">
+  <meta name="twitter:description" content="Ingestion spec for PyTorch WebDataset shards, LeRobot, ROS bag workflows, Parquet/JSONL manifests, SHA-256 checksums, and S3/GCS sync.">
+  <meta name="twitter:image" content="https://bharatfrontierlabs.com/assets/images/og-card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/seo-pages.css">
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1925860675513961');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1925860675513961&ev=PageView&noscript=1" alt=""></noscript>
+  <!-- End Meta Pixel Code -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bharatfrontierlabs.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://bharatfrontierlabs.com/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "WebDataset, LeRobot & Parquet Spec",
+      "item": "https://bharatfrontierlabs.com/guides/webdataset-lerobot-parquet-delivery-spec/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "LeRobot, ROS Bag, WebDataset & Parquet AI Delivery Spec",
+  "description": "Ingestion spec for PyTorch WebDataset shards, LeRobot, ROS bag workflows, Parquet/JSONL manifests, SHA-256 checksums, and S3/GCS sync.",
+  "url": "https://bharatfrontierlabs.com/guides/webdataset-lerobot-parquet-delivery-spec/",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Organization",
+    "name": "Bharat Frontier Labs Field & Data Engineering Team",
+    "url": "https://bharatfrontierlabs.com/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Bharat Frontier Labs",
+    "url": "https://bharatfrontierlabs.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://bharatfrontierlabs.com/assets/images/og-card.png"
+    }
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What formats does Bharat Frontier Labs deliver natively?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Native delivery formats are PyTorch WebDataset (.tar) shards, Apache Parquet tables, JSONL manifests, 4K 60fps H.265 or ProRes video, and 48kHz 24-bit WAV or 8kHz telephony audio, synced directly to AWS S3, GCS, or Azure Blob with SHA-256 checksums."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you ship pre-packaged LeRobot datasets or ROS bag files by default?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Default catalog deliveries ship in our native WebDataset, Parquet, JSONL, video, and WAV schemas, which map cleanly into LeRobot and ROS bag / MCAP pipelines via unified clipId timestamps. Custom pre-packaged LeRobot or ROS bag delivery is available on request for commercial orders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you handle multi-terabyte cloud delivery securely?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Delivery runs over TLS 1.3 via IAM-scoped bucket-to-bucket sync directly into your AWS S3, GCS, or Azure container, with AES-256 encryption at rest (SSE-KMS or CMEK on request) and SHA-256 shard checksums."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can our team inspect the exact JSONL and Parquet column names before buying?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every free 10-minute raw evaluation sample delivered within 24 hours includes the exact production metadata schema so your ML engineers can validate ingestion code before signing a license."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why pair Parquet manifests with WebDataset shards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Parquet lets data engineers query, filter, and audit episode lengths, SNR ranges, languages, and consent hashes in seconds with DuckDB or Spark, while WebDataset streams sequential multi-gigabyte shards straight into distributed PyTorch training loops."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/" aria-label="Bharat Frontier Labs home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2V26M3 8.3L25 19.7M25 8.3L3 19.7" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+          <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+        </svg>
+        <span>bharat frontier</span>
+      </a>
+      <div class="cred-nav-box">
+        <a class="cred-nav-secondary" href="/sell-data/">Sell Data</a>
+        <a class="cred-nav-cta" href="/contact/#sample">Request Sample</a>
+        <button class="cred-menu-trigger" type="button" popovertarget="concierge-menu" popovertargetaction="toggle" aria-controls="concierge-menu" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5.5h16M2 10h16M2 14.5h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="concierge-menu" class="concierge-drawer" popover="auto" aria-label="Site navigation">
+    <div class="concierge-inner">
+      <div class="concierge-top">
+        <a class="site-logo" href="/"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2V26M3 8.3L25 19.7M25 8.3L3 19.7" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+          <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+        </svg><span>bharat frontier</span></a>
+        <button class="concierge-close" type="button" popovertarget="concierge-menu" popovertargetaction="hide" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="concierge-grid">
+        <ul class="concierge-links">
+          <li><a href="/">home</a></li>
+          <li><a href="/datasets/">buy datasets (12)</a></li>
+          <li><a href="/custom-data-collection/">custom capture</a></li>
+          <li><a href="/sell-data/">sell data to AI</a></li>
+          <li><a href="/sell-data/calculator/">data value calculator</a></li>
+          <li><a href="/about/">about</a></li>
+          <li><a href="/contact/#sample">request a sample</a></li>
+        </ul>
+        <div class="concierge-meta">
+          <div class="concierge-meta-block">
+            <strong>Direct Founder Line</strong>
+            <a href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>
+          </div>
+          <div class="concierge-meta-block">
+            <strong>Guides &amp; Legal</strong>
+            <div class="concierge-sublinks">
+              <a href="/guides/ai-data-licensing-guide/">data licensing</a>
+              <a href="/templates/ai-training-data-consent-release/">consent template</a>
+              <a href="/glossary/">glossary</a>
+              <a href="/data-ethics/">data ethics</a>
+              <a href="/security/">security</a>
+              <a href="/manifest.json">manifest.json</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="concierge-foot">recorded by us. never scraped. built for buyers and data partners.</div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="section-blue hatched-rails hero-seo">
+      <canvas class="pixel-cloud-canvas" data-seed="51" data-cell="8" aria-hidden="true"></canvas>
+      <div class="section-inner">
+        <div class="container">
+          <nav class="breadcrumb-mono" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/datasets/">Datasets</a> / <strong>WebDataset, LeRobot &amp; Parquet Spec</strong></nav>
+          <h1 class="seo-h1">LeRobot dataset, ROS bag, WebDataset &amp; Parquet delivery spec <span class="corner-frame"><svg class="corner-plus tl" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus tr" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus bl" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus br" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>delivery spec</span></h1>
+          <p class="seo-hero-sub">Production ingestion specification for PyTorch WebDataset (.tar), Apache Parquet, JSONL manifests, SHA-256 checksums, direct AWS S3 / GCS / Azure sync, and practical schema mapping into LeRobot and ROS bag pipelines.</p>
+          <div class="dataset-hero-actions">
+            <a class="btn btn-white" href="/contact/#sample">Request Sample With Schema &rarr;</a>
+            <a class="btn btn-outline-white" href="/security/">Review Security Architecture</a>
+          </div>
+          <div class="dataset-hero-meta">Native delivery: WebDataset (.tar), Parquet, JSONL, 4K60 H.265/ProRes &amp; 48kHz WAV. Custom LeRobot or ROS bag packaging on request.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-wave-wrap" aria-hidden="true">
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#0b21e2" data-bottom="#ffffff" data-solid-edge="top" data-seed="7" data-scatter="0.5"></canvas>
+    </div>
+
+    <section class="section-white" style="padding-block: 0; border-block-end: 1px solid var(--line);">
+      <div class="container">
+        <div class="kpi-strip">
+          <div>
+            <div class="kpi-num">WebDataset</div>
+            <div class="kpi-desc">Sequential .tar shards built for high-throughput PyTorch streaming</div>
+          </div>
+          <div>
+            <div class="kpi-num">Parquet+JSONL</div>
+            <div class="kpi-desc">Columnar episode tables and line-delimited timeline manifests</div>
+          </div>
+          <div>
+            <div class="kpi-num">SHA-256</div>
+            <div class="kpi-desc">Cryptographic checksum file accompanying every delivered shard</div>
+          </div>
+          <div>
+            <div class="kpi-num">S3/GCS/Azure</div>
+            <div class="kpi-desc">Direct IAM-scoped TLS 1.3 bucket-to-bucket cloud sync</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="seo-content-section">
+      <div class="container">
+        <div class="geo-top-stack">
+          <div class="tldr-box">
+            <div class="tldr-label">TL;DR: Native Delivery Formats &amp; Robotics Compatibility</div>
+            <p><strong>Native BFL delivery formats:</strong> Bharat Frontier Labs delivers datasets natively as <strong>PyTorch WebDataset (.tar)</strong> shards, <strong>Apache Parquet</strong> tables, <strong>JSONL manifests</strong>, <strong>4K 60fps H.265 / ProRes</strong> video, and <strong>48kHz 24-bit WAV / 8kHz telephony</strong> audio via direct <strong>AWS S3, GCS, or Azure Blob</strong> sync with <strong>SHA-256 checksums</strong>. Every stream uses clean unified <code>clipId</code> timestamps ready for straightforward schema mapping into <strong>LeRobot</strong> (Parquet + MP4) or <strong>ROS bag / MCAP</strong> pipelines, and custom schema packaging is available on request for commercial orders.</p>
+          </div>
+          <div class="answer-first">
+            <div class="answer-first-label">Direct Answer</div>
+            <p>Bharat Frontier Labs ships datasets natively in PyTorch WebDataset (.tar), Apache Parquet, JSONL manifests, 4K60 H.265 or ProRes video, and 48kHz 24-bit WAV audio over direct AWS S3, GCS, or Azure sync with SHA-256 checksum verification. Because every camera view, 200Hz IMU sample, and grasp annotation shares synchronized timestamps and an immutable clipId, engineering teams can map native BFL Parquet and video outputs directly into a LeRobot dataset layout or ROS bag ingestion pipeline, or request custom pre-packaged layouts on commercial orders.</p>
+          </div>
+        </div>
+
+        <div class="seo-layout">
+          <article class="seo-article">
+<h2>Native BFL Delivery Formats vs Downstream Pipeline Mapping</h2>
+            <p>ML infrastructure teams lose days writing ad-hoc glue code when data vendors dump unstructured zip archives onto consumer file links. To stay completely accurate on what ships out of the box versus what maps cleanly downstream, review the format ledger below.</p>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Format / Container</th>
+                    <th>Delivery Status at BFL</th>
+                    <th>Ideal Engineering Workflow</th>
+                    <th>Integrity &amp; Schema Structure</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-primary">PyTorch WebDataset (.tar)</td>
+                    <td class="col-mono">Native Standard</td>
+                    <td>Distributed GPU training clusters streaming sequential video, audio, or OCR shards</td>
+                    <td>Paired media + JSON per key inside balanced tar shards + SHA-256 manifest</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Apache Parquet + JSONL</td>
+                    <td class="col-mono">Native Standard</td>
+                    <td>DuckDB/Spark filtering, episode indexing, kinematics timelines, ASR transcripts, OCR polygons</td>
+                    <td>Strongly typed columns joined on clipId or utteranceId with provenance hashes</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">4K60 H.265 / ProRes &amp; WAV</td>
+                    <td class="col-mono">Native Raw Masters</td>
+                    <td>Custom transcoding, multi-view vision pipelines, acoustic DSP, and studio TTS training</td>
+                    <td>Locked 1/120s shutter, &lt;2ms multi-cam sync, 48kHz 24-bit or dual-ch 8kHz stems</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">LeRobot Dataset Layout</td>
+                    <td class="col-mono">Mapping Ready / Custom on Request</td>
+                    <td>Hugging Face LeRobot robotics training (Parquet state/action frames + MP4 video chunks)</td>
+                    <td>Maps directly from BFL Parquet + H.265 streams into <code>meta/info.json</code> + episode Parquet</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">ROS Bag (rosbag2 / MCAP)</td>
+                    <td class="col-mono">Mapping Ready / Custom on Request</td>
+                    <td>ROS 2 simulation replay, sensor-fusion playback, and synchronized topic inspection</td>
+                    <td>Maps BFL video frames, 200Hz IMU, and JSONL events into timestamped topics (not pre-packaged by default)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>Step-by-Step Ingestion Flow: From BFL Cloud Sync to Training</h2>
+            <p>Whether you pull our <a href="/datasets/manufacturing-video/">manufacturing video corpus</a>, <a href="/datasets/industrial-qa-defect-video/">industrial QA defect datasets</a>, or <a href="/datasets/indic-handwriting-ocr/">620K-page handwritten OCR dataset</a>, follow this five-step ingestion workflow.</p>
+            <ol>
+              <li><strong>Provision IAM-scoped bucket sync:</strong> Exchange a narrow write-only IAM role or SAS token for your target AWS S3, Google Cloud Storage (GCS), or Azure Blob container. Transfer executes over TLS 1.3 with AES-256 encryption at rest (SSE-KMS or CMEK available on request), as documented on our <a href="/security/">dataset security page</a>.</li>
+              <li><strong>Verify SHA-256 shard checksums:</strong> Run an automated checksum pass against the accompanying <code>checksums.sha256</code> file before kicking off training jobs to catch truncated transfers immediately.</li>
+              <li><strong>Filter cohorts in Parquet before touching raw media:</strong> Query the root Apache Parquet or JSONL manifest with DuckDB or Pandas to slice exact subsets (for example, SNR under 15 dB, wrist+overhead synced clips, or specific defect classes) without downloading unnecessary shards.</li>
+              <li><strong>Stream WebDataset directly into PyTorch DataLoader:</strong> Point PyTorch WebDataset directly at your cloud prefix for sequential shard reads that keep GPU utilization high without hammering object-store metadata APIs with millions of tiny GET calls.</li>
+              <li><strong>Optional conversion into LeRobot or ROS bag topics:</strong> If your robotics stack expects LeRobot v2/v3 directory conventions or ROS 2 MCAP bags, run a lightweight adapter over our synchronized Parquet + video streams (or request custom schema packaging upfront in your commercial SOW).</li>
+            </ol>
+
+            <h2>How Native BFL Streams Map Cleanly to LeRobot and ROS Bag Schemas</h2>
+            <p>Because our field rigs already lock camera streams within &lt;2ms genlock skew (see our <a href="/guides/egocentric-video-capture-spec/">egocentric and wrist camera capture spec</a>) and assign every asset a unified <code>clipId</code>, schema mapping stays deterministic:</p>
+            <ul>
+              <li><strong>Mapping to a LeRobot dataset layout:</strong> BFL's frame-indexed Parquet tables map cleanly to LeRobot's <code>data/chunk-*/episode_*.parquet</code> tables (<code>episode_index</code>, <code>frame_index</code>, <code>timestamp</code>, hand keypoints, grasp state labels, and 200Hz downsampled/aligned IMU vectors), while each synchronized wrist and overhead H.265 stream maps into <code>videos/chunk-*/observation.images.&lt;camera_name&gt;/</code> alongside <code>meta/info.json</code> and <code>episodes.jsonl</code>.</li>
+              <li><strong>Mapping to ROS bag (rosbag2 / MCAP):</strong> Synchronized camera frames map to compressed image topics (for example, <code>/camera/wrist/compressed</code> and <code>/camera/overhead_1/compressed</code>), 200Hz wrist inertial readings map to <code>sensor_msgs/Imu</code>, and JSONL grasp or torque events map to custom diagnostic or action topics using monotonic hardware timestamps.</li>
+            </ul>
+
+            <p>Note clearly: Bharat Frontier Labs does not claim to ship pre-packaged ROS bag files in our default catalog manifest. Native delivery is PyTorch WebDataset (.tar), Apache Parquet, JSONL manifests, 4K60 H.265/ProRes video, and 48kHz/8kHz WAV audio; custom LeRobot or ROS bag / MCAP packaging is available on request when scoping commercial licenses or custom field capture. Look up format terms in our <a href="/glossary/">AI training data glossary</a>.</p>
+
+            <div class="tradeoff-box">
+              <div class="tradeoff-title">Honest Engineering Tradeoffs Across Delivery Containers</div>
+              <ul>
+                <li><strong>WebDataset sequential reads vs random clip seeking:</strong> PyTorch WebDataset shines for sequential high-throughput epoch streaming on S3/GCS, whereas random-access frame indexing during exploratory debugging is easier against indexed Parquet + standalone MP4 chunks (the pattern used by LeRobot).</li>
+                <li><strong>H.265 vs ProRes storage footprint:</strong> ProRes preserves maximum editing fidelity for micro-defect inspection but multiplies cloud storage and egress volume sharply compared to high-bitrate 4K60 H.265.</li>
+                <li><strong>ROS bag / MCAP file bloat on large vision corpora:</strong> Storing thousands of hours of uncompressed 4K60 images inside ROS bags explodes storage costs; most frontier teams store video in H.265/MP4 + Parquet for training and convert only targeted evaluation episodes into MCAP for ROS 2 replay.</li>
+              </ul>
+            </div>
+        <section class="seo-faq-section" id="faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>What formats does Bharat Frontier Labs deliver natively?</summary>
+            <div class="faq-item-body"><p>Native delivery formats are PyTorch WebDataset (.tar) shards, Apache Parquet tables, JSONL manifests, 4K 60fps H.265 or ProRes video, and 48kHz 24-bit WAV or 8kHz telephony audio, synced directly to AWS S3, GCS, or Azure Blob with SHA-256 checksums.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Do you ship pre-packaged LeRobot datasets or ROS bag files by default?</summary>
+            <div class="faq-item-body"><p>Default catalog deliveries ship in our native WebDataset, Parquet, JSONL, video, and WAV schemas, which map cleanly into LeRobot and ROS bag / MCAP pipelines via unified clipId timestamps. Custom pre-packaged LeRobot or ROS bag delivery is available on request for commercial orders.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How do you handle multi-terabyte cloud delivery securely?</summary>
+            <div class="faq-item-body"><p>Delivery runs over TLS 1.3 via IAM-scoped bucket-to-bucket sync directly into your AWS S3, GCS, or Azure container, with AES-256 encryption at rest (SSE-KMS or CMEK on request) and SHA-256 shard checksums.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can our team inspect the exact JSONL and Parquet column names before buying?</summary>
+            <div class="faq-item-body"><p>Yes. Every free 10-minute raw evaluation sample delivered within 24 hours includes the exact production metadata schema so your ML engineers can validate ingestion code before signing a license.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Why pair Parquet manifests with WebDataset shards?</summary>
+            <div class="faq-item-body"><p>Parquet lets data engineers query, filter, and audit episode lengths, SNR ranges, languages, and consent hashes in seconds with DuckDB or Spark, while WebDataset streams sequential multi-gigabyte shards straight into distributed PyTorch training loops.</p></div>
+          </details>
+          </div>
+        </section>
+            <div class="author-stamp">
+              <span><strong>Authored &amp; verified by:</strong> Bharat Frontier Labs Field &amp; Data Engineering Team</span>
+              <span><strong>Standard:</strong> Provenance v2.0 &middot; Updated 2026-12-20</span>
+            </div>
+          </article>
+
+          <aside class="seo-sidebar" aria-label="Key details and action">
+            <div class="sidebar-card is-cobalt">
+              <div class="sidebar-eyebrow">Schema Sample</div>
+              <h2 class="sidebar-title">Test our schema in 24 hours</h2>
+              <p class="sidebar-desc">Inspect a free 10-minute raw sample paired with our live JSONL/Parquet manifest and SHA-256 verification file.</p>
+              <a class="btn btn-cobalt" href="/contact/#sample">Request Sample &amp; Schema &rarr;</a>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-eyebrow">Verified Specs</div>
+              <div class="kv-list">
+              <div class="kv-row"><span class="k">Native Shards</span><span class="v">PyTorch WebDataset (.tar)</span></div>
+              <div class="kv-row"><span class="k">Metadata</span><span class="v">Apache Parquet + JSONL</span></div>
+              <div class="kv-row"><span class="k">Verification</span><span class="v">SHA-256 Checksums</span></div>
+              <div class="kv-row"><span class="k">Cloud Delivery</span><span class="v">AWS S3, GCS, Azure Blob</span></div>
+              </div>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-eyebrow">Connected Pages</div>
+              <ul class="sidebar-links">
+              <li><a href="/datasets/">Buy AI Training Data &amp; Multimodal Datasets</a></li>
+              <li><a href="/datasets/manufacturing-video/">Manufacturing Video Dataset</a></li>
+              <li><a href="/datasets/industrial-qa-defect-video/">Manufacturing &amp; PCB Defect Detection Dataset</a></li>
+              <li><a href="/datasets/indic-handwriting-ocr/">Handwriting, Invoice &amp; OCR Datasets</a></li>
+              <li><a href="/security/">AI Dataset Security &amp; Exclusive Isolation</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-section" aria-labelledby="related-heading">
+      <div class="container">
+        <h2 id="related-heading" class="section-h2" style="font-size:clamp(28px,3.2vw,42px);">related specifications &amp; guides.</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/datasets/">
+            <span class="related-tag">BUY / PILLAR HUB</span>
+            <h3 class="related-title">Buy AI Training Data &amp; Multimodal Datasets</h3>
+            <p class="related-desc">Buy or license 18,400+ hours of consented factory video, egocentric robotics, 22-language voice, and OCR datasets. 24h raw sample.</p>
+          </a>
+          <a class="related-card" href="/datasets/manufacturing-video/">
+            <span class="related-tag">BUY / DATASET SPOKE</span>
+            <h3 class="related-title">Manufacturing Video Dataset</h3>
+            <p class="related-desc">4,200+ hours of synchronized multi-camera CNC, torque, and assembly video across 14 Indian factories. Consented for robotics AI.</p>
+          </a>
+          <a class="related-card" href="/datasets/industrial-qa-defect-video/">
+            <span class="related-tag">BUY / DATASET SPOKE</span>
+            <h3 class="related-title">Manufacturing &amp; PCB Defect Detection Dataset</h3>
+            <p class="related-desc">2,840 hours of HDR MIG/TIG welding, macro 4K60 PCB defect, and 120fps textile inspection datasets with expert industrial QA labels.</p>
+          </a>
+          <a class="related-card" href="/datasets/indic-handwriting-ocr/">
+            <span class="related-tag">BUY / DATASET SPOKE</span>
+            <h3 class="related-title">Handwriting, Invoice &amp; OCR Datasets</h3>
+            <p class="related-desc">620K anonymized 600 DPI handwritten invoices, weighbridge slips, and factory ledgers across 11 Indian scripts with polygon JSON.</p>
+          </a>
+          <a class="related-card" href="/security/">
+            <span class="related-tag">BOTH / TRUST BRIDGE</span>
+            <h3 class="related-title">AI Dataset Security &amp; Exclusive Isolation</h3>
+            <p class="related-desc">Single-tenant exclusive capture prefixes, AES-256 encryption, TLS 1.3 S3/GCS bucket delivery, SHA-256 checksums, and 30-day purge.</p>
+          </a>
+          <a class="related-card" href="/guides/egocentric-video-capture-spec/">
+            <span class="related-tag">BUY / ENGINEERING SPEC</span>
+            <h3 class="related-title">Wrist &amp; Synchronized Cameras Spec for Robotics Video Data</h3>
+            <p class="related-desc">Field capture engineering spec covering wrist and head-mount rigs, &lt;2ms genlock sync, 1/120s shutter, below-chin privacy, and IMU.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-wave-wrap" aria-hidden="true">
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#f5f7ff" data-bottom="#07169e" data-solid-edge="bottom" data-seed="83" data-scatter="0.5"></canvas>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div>
+            <a class="site-logo" href="/">
+              <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+              </svg>
+              <span>bharat frontier</span>
+            </a>
+            <br>
+            <a class="footer-founder-line" href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>
+          </div>
+          <div class="footer-stamp">
+            <strong>recorded by us. never scraped.</strong>
+            <span>Consented real-world factory video, robotics POV, and 22-language Indian voice datasets for frontier AI labs and vetted data partners.</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Buy AI Data</h2>
+          <ul class="footer-links">
+            <li><a href="/datasets/">all 12 datasets</a></li>
+            <li><a href="/datasets/manufacturing-video/">manufacturing video</a></li>
+            <li><a href="/datasets/egocentric-robotics-video/">egocentric robotics</a></li>
+            <li><a href="/datasets/indic-voice/">indic voice (22 langs)</a></li>
+            <li><a href="/datasets/indic-handwriting-ocr/">handwriting &amp; OCR</a></li>
+            <li><a href="/custom-data-collection/">custom capture</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Sell AI Data</h2>
+          <ul class="footer-links">
+            <li><a href="/sell-data/">sell data to AI labs</a></li>
+            <li><a href="/sell-data/video/">sell video footage</a></li>
+            <li><a href="/sell-data/factory-warehouse-video/">factory &amp; warehouse video</a></li>
+            <li><a href="/sell-data/voice-call-center-audio/">voice &amp; call audio</a></li>
+            <li><a href="/sell-data/enterprise-data-licensing/">enterprise data broker</a></li>
+            <li><a href="/sell-data/calculator/">data value calculator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Guides &amp; Trust</h2>
+          <ul class="footer-links">
+            <li><a href="/guides/ai-data-licensing-guide/">AI data licensing guide</a></li>
+            <li><a href="/templates/ai-training-data-consent-release/">consent release template</a></li>
+            <li><a href="/compare/best-ai-training-data-providers/">top AI data providers</a></li>
+            <li><a href="/glossary/">AI data glossary</a></li>
+            <li><a href="/data-ethics/">data ethics</a></li>
+            <li><a href="/security/">security</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>copyright &copy; 2026 Bharat Frontier Labs.</span>
+        <div class="footer-bottom-links">
+          <a href="/about/">about</a>
+          <a href="/contact/#sample">request sample</a>
+          <a href="/privacy/">privacy</a>
+          <a href="/terms/">terms</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/pixel-canvas.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

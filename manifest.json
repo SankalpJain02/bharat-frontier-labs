@@ -2,7 +2,7 @@
   "name": "Bharat Frontier Labs — Public Dataset Manifest",
   "domain": "https://bharatfrontierlabs.com",
   "contact": "founder@bharatfrontierlabs.com",
-  "updated": "2026-12-15",
+  "updated": "2026-12-20",
   "provenance_standard": "100% primary field & studio capture across India. Zero public web scraping. Signed participant consent & commercial US IP transfer on every corpus.",
   "delivery_formats": [
     "PyTorch WebDataset (.tar)",
@@ -16,8 +16,18 @@
       "title": "Indian Manufacturing & Precision Assembly Video",
       "url": "https://bharatfrontierlabs.com/datasets/manufacturing-video/",
       "volume_hours": 4200,
-      "capture_corridors": ["Pune", "Coimbatore", "Manesar", "Chennai", "Noida"],
-      "streams": ["video/egocentric-4k60", "video/overhead-calibrated", "annotations/kinematics-jsonl"],
+      "capture_corridors": [
+        "Pune",
+        "Coimbatore",
+        "Manesar",
+        "Chennai",
+        "Noida"
+      ],
+      "streams": [
+        "video/egocentric-4k60",
+        "video/overhead-calibrated",
+        "annotations/kinematics-jsonl"
+      ],
       "sample_available": true
     },
     {
@@ -27,17 +37,27 @@
       "volume_hours": 11500,
       "languages": 22,
       "unique_speakers": 9400,
-      "streams": ["audio/raw-48khz-wav", "audio/telephony-8khz", "transcripts/diarized-codeswitch"],
+      "streams": [
+        "audio/raw-48khz-wav",
+        "audio/telephony-8khz",
+        "transcripts/diarized-codeswitch"
+      ],
       "sample_available": true
     },
     {
       "id": "bfl-robotics-harness-v1",
       "title": "Wire-Harness & Deformable Bimanual Manipulation",
-      "url": "https://bharatfrontierlabs.com/datasets/manufacturing-video/#edge-cases",
+      "url": "https://bharatfrontierlabs.com/datasets/egocentric-robotics-video/",
       "volume_hours": 1850,
-      "streams": ["video/stereo-rgbd-60fps", "annotations/grasp-state-jsonl"],
+      "streams": [
+        "video/stereo-rgbd-60fps",
+        "annotations/grasp-state-jsonl"
+      ],
       "sample_available": true
     }
   ],
-  "request_raw_sample": "Email founder@bharatfrontierlabs.com or visit https://bharatfrontierlabs.com/contact/#sample (10-minute unedited sample slice delivered within 24 hours)."
+  "request_raw_sample": "Email founder@bharatfrontierlabs.com or visit https://bharatfrontierlabs.com/contact/#sample (10-minute unedited sample slice delivered within 24 hours).",
+  "llms_txt": "https://bharatfrontierlabs.com/llms.txt",
+  "sell_data_partners_url": "https://bharatfrontierlabs.com/sell-data/",
+  "data_value_calculator_url": "https://bharatfrontierlabs.com/sell-data/calculator/"
 }

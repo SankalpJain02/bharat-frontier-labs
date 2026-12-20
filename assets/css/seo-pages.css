@@ -1,0 +1,639 @@
+/* ==========================================================================
+   Bharat Frontier Labs — SEO & GEO Content Architecture Extensions
+   Inherits tokens.css and main.css (Cobalt #0b21e2, Crisp White #ffffff, 0px geometry).
+   ========================================================================== */
+
+/* Dual-Silo Top Header Accent Link */
+.cred-nav-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  min-block-size: 50px;
+  font-family: var(--font-label);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--on-accent-muted);
+  border-inline-end: 1px solid var(--line-on-accent);
+  transition: background-color 0.18s var(--ease-ui), color 0.18s var(--ease-ui);
+  white-space: nowrap;
+}
+
+.cred-nav-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--on-accent);
+}
+
+@media (max-width: 720px) {
+  .cred-nav-secondary {
+    display: none;
+  }
+}
+
+/* Whitepaper Header Quick Links */
+.whitepaper-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.whitepaper-nav-link {
+  font-family: var(--font-label);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.whitepaper-nav-link:hover {
+  color: var(--accent);
+}
+
+/* SEO Hero Compact Variant */
+.hero-seo {
+  padding-block: 128px 64px;
+}
+
+.seo-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--on-accent);
+  max-inline-size: 24ch;
+}
+
+.seo-hero-sub {
+  margin: 20px 0 0;
+  max-inline-size: 62ch;
+  font-size: 17.5px;
+  line-height: 1.65;
+  color: var(--on-accent-muted);
+}
+
+/* Above-the-Fold TL;DR + Answer-First GEO Blocks */
+.geo-top-stack {
+  display: grid;
+  gap: 24px;
+  margin-block-end: 44px;
+}
+
+.tldr-box {
+  border: 1px solid var(--accent);
+  border-inline-start: 4px solid var(--accent);
+  background: var(--surface);
+  padding: 24px 28px;
+}
+
+.tldr-label {
+  font-family: var(--font-label);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-block-end: 10px;
+}
+
+.tldr-box p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.tldr-list {
+  margin: 10px 0 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.answer-first {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 24px 28px;
+}
+
+.answer-first-label {
+  font-family: var(--font-label);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-block-end: 8px;
+}
+
+.answer-first p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: var(--text);
+}
+
+/* Main Editorial + Spec Content Layout */
+.seo-content-section {
+  background: var(--bg);
+  color: var(--text);
+  padding-block: 64px 88px;
+}
+
+.seo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  gap: 52px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .seo-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.seo-article {
+  min-inline-size: 0;
+}
+
+.seo-article h2 {
+  margin: 48px 0 16px;
+  font-family: var(--font-body);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.seo-article h2:first-child {
+  margin-block-start: 0;
+}
+
+.seo-article h3 {
+  margin: 28px 0 10px;
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.seo-article p {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.74;
+  color: var(--text-muted);
+  max-inline-size: 68ch;
+}
+
+.seo-article ul,
+.seo-article ol {
+  margin: 0 0 22px;
+  padding-inline-start: 22px;
+  display: grid;
+  gap: 10px;
+  font-size: 15.5px;
+  line-height: 1.66;
+  color: var(--text-muted);
+  max-inline-size: 68ch;
+}
+
+.seo-article strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.seo-article a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.seo-article a:hover {
+  color: var(--accent-hover);
+}
+
+.seo-article code {
+  font-family: var(--font-label);
+  font-size: 0.88em;
+  background: var(--surface);
+  color: var(--text);
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+}
+
+/* Honest Drawbacks & Fact Callouts */
+.tradeoff-box {
+  margin-block: 28px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 22px 24px;
+}
+
+.tradeoff-title {
+  font-family: var(--font-label);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-block-end: 10px;
+}
+
+.tradeoff-box ul {
+  margin: 0;
+}
+
+/* Sticky Sidebar CTA + Spec Ledger */
+.seo-sidebar {
+  position: sticky;
+  inset-block-start: 104px;
+  display: grid;
+  gap: 20px;
+}
+
+.sidebar-card {
+  border: 1px solid var(--text);
+  background: var(--bg);
+  padding: 24px;
+}
+
+.sidebar-card.is-cobalt {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.sidebar-eyebrow {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-block-end: 8px;
+}
+
+.sidebar-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.sidebar-desc {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.sidebar-card .btn {
+  inline-size: 100%;
+  padding-inline: 16px;
+}
+
+.sidebar-links {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.sidebar-links a {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--accent);
+  line-height: 1.45;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Structured FAQ Section */
+.seo-faq-section {
+  margin-block-start: 56px;
+  padding-block-start: 40px;
+  border-block-start: 1px solid var(--line);
+}
+
+.faq-grid {
+  display: grid;
+  gap: 12px;
+  margin-block-start: 20px;
+}
+
+.faq-item {
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.faq-item summary {
+  padding: 18px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-label);
+  font-size: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: "-";
+}
+
+.faq-item-body {
+  padding: 0 22px 20px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.faq-item-body p {
+  margin: 0;
+  max-inline-size: none;
+}
+
+/* Related Internal Links Section */
+.related-section {
+  background: var(--surface);
+  border-block-start: 1px solid var(--line);
+  padding-block: 64px;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-block-start: 28px;
+}
+
+@media (max-width: 900px) {
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.related-card {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.18s var(--ease-ui);
+}
+
+.related-card:hover {
+  border-color: var(--accent);
+}
+
+.related-tag {
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.related-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.related-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* Author / Provenance E-E-A-T Footer Stamp */
+.author-stamp {
+  margin-block-start: 44px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-label);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.author-stamp strong {
+  color: var(--text);
+}
+
+/* Interactive Seller Value Calculator (/sell-data/calculator/) */
+.calc-shell {
+  margin-block: 32px;
+  border: 1px solid var(--text);
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+}
+
+@media (max-width: 860px) {
+  .calc-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+.calc-inputs {
+  padding: 28px;
+  border-inline-end: 1px solid var(--line);
+}
+
+@media (max-width: 860px) {
+  .calc-inputs {
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--line);
+  }
+}
+
+.calc-output {
+  padding: 28px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.calc-score-num {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5vw, 60px);
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-range-num {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 12px;
+  font-size: 14.5px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.calc-check-row input {
+  inline-size: 18px;
+  block-size: 18px;
+  accent-color: var(--accent);
+}
+
+/* Copyable Template Box (/templates/ai-training-data-consent-release/) */
+.template-box {
+  margin-block: 28px;
+  border: 1px solid var(--text);
+  background: var(--surface);
+}
+
+.template-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-block-end: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.template-pre {
+  margin: 0;
+  padding: 22px;
+  font-family: var(--font-label);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-x: auto;
+  max-block-size: 520px;
+}
+
+/* Seller Intake Form Section (/sell-data/#submit) */
+.seller-intake-band {
+  margin-block-start: 48px;
+  padding-block-start: 40px;
+  border-block-start: 1px solid var(--line);
+}
+
+.form-note {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.qualification-banner {
+  margin-block-end: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+/* Subtle Homepage Partner Strip */
+.partner-strip {
+  margin-block-start: 22px;
+  font-family: var(--font-label);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--on-accent-muted);
+}
+
+.partner-strip a {
+  color: var(--on-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Glossary Grid */
+.glossary-list {
+  display: grid;
+  gap: 18px;
+  margin-block-start: 28px;
+}
+
+.glossary-card {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 22px 24px;
+}
+
+.glossary-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.glossary-card p {
+  margin: 0 0 10px;
+  max-inline-size: none;
+}
+
+.glossary-card p:last-child {
+  margin-block-end: 0;
+}

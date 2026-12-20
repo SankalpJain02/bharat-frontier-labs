@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b21e2">
+  <title>Non-Exclusive vs Exclusive AI Data License &amp; Buyout Verdict</title>
+  <meta name="description" content="What is a non-exclusive data license vs an exclusive AI buyout or rev-share? Decision table for data owners and frontier AI buyers.">
+  <link rel="canonical" href="https://bharatfrontierlabs.com/compare/exclusive-buyout-vs-non-exclusive-data-licensing/">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Non-Exclusive vs Exclusive AI Data License &amp; Buyout Verdict">
+  <meta property="og:description" content="What is a non-exclusive data license vs an exclusive AI buyout or rev-share? Decision table for data owners and frontier AI buyers.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bharatfrontierlabs.com/compare/exclusive-buyout-vs-non-exclusive-data-licensing/">
+  <meta property="og:image" content="https://bharatfrontierlabs.com/assets/images/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Non-Exclusive vs Exclusive AI Data License &amp; Buyout Verdict">
+  <meta name="twitter:description" content="What is a non-exclusive data license vs an exclusive AI buyout or rev-share? Decision table for data owners and frontier AI buyers.">
+  <meta name="twitter:image" content="https://bharatfrontierlabs.com/assets/images/og-card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/seo-pages.css">
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1925860675513961');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1925860675513961&ev=PageView&noscript=1" alt=""></noscript>
+  <!-- End Meta Pixel Code -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bharatfrontierlabs.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Sell Data",
+      "item": "https://bharatfrontierlabs.com/sell-data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Exclusive vs Non-Exclusive Licensing",
+      "item": "https://bharatfrontierlabs.com/compare/exclusive-buyout-vs-non-exclusive-data-licensing/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Non-Exclusive vs Exclusive AI Data License & Buyout Verdict",
+  "description": "What is a non-exclusive data license vs an exclusive AI buyout or rev-share? Decision table for data owners and frontier AI buyers.",
+  "url": "https://bharatfrontierlabs.com/compare/exclusive-buyout-vs-non-exclusive-data-licensing/",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Organization",
+    "name": "Bharat Frontier Labs Field & Data Engineering Team",
+    "url": "https://bharatfrontierlabs.com/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Bharat Frontier Labs",
+    "url": "https://bharatfrontierlabs.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://bharatfrontierlabs.com/assets/images/og-card.png"
+    }
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a non-exclusive license for AI training data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A non-exclusive license gives an AI buyer commercial rights to train and deploy models using your dataset while you keep full ownership of the underlying files and stay free to license the same data to other buyers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does an exclusive AI data buyout mean I lose rights to use my footage in regular business?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if the contract assigns full copyright rather than exclusive AI-training rights. Most enterprises grant exclusive machine learning training rights while explicitly reserving internal operations, QA, or traditional media rights."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a time-bounded exclusivity window?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A time-bounded exclusive window prevents the data owner from licensing the dataset to competing AI buyers for a fixed period, such as 6 or 12 months, after which non-exclusive licensing to additional buyers is permitted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If a non-exclusive license expires, does the AI lab have to delete its trained model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In standard commercial AI contracts, no. Even when future ingestion stops at term end, buyers require perpetual rights to retain and deploy model weights already trained during the active license window."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Bharat Frontier Labs verify deletion on 100% exclusive buyouts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Exclusive datasets are isolated in single-tenant cloud prefixes during delivery. Within 30 days of written buyer QA acceptance, all production media copies are purged from BFL infrastructure, retaining only minimal hashed legal release logs required by law."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/" aria-label="Bharat Frontier Labs home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2V26M3 8.3L25 19.7M25 8.3L3 19.7" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+          <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+        </svg>
+        <span>bharat frontier</span>
+      </a>
+      <div class="cred-nav-box">
+        <a class="cred-nav-secondary" href="/datasets/">Buy Datasets</a>
+        <a class="cred-nav-cta" href="/sell-data/#submit">Submit Data</a>
+        <button class="cred-menu-trigger" type="button" popovertarget="concierge-menu" popovertargetaction="toggle" aria-controls="concierge-menu" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5.5h16M2 10h16M2 14.5h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="concierge-menu" class="concierge-drawer" popover="auto" aria-label="Site navigation">
+    <div class="concierge-inner">
+      <div class="concierge-top">
+        <a class="site-logo" href="/"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2V26M3 8.3L25 19.7M25 8.3L3 19.7" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+          <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+        </svg><span>bharat frontier</span></a>
+        <button class="concierge-close" type="button" popovertarget="concierge-menu" popovertargetaction="hide" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="concierge-grid">
+        <ul class="concierge-links">
+          <li><a href="/">home</a></li>
+          <li><a href="/datasets/">buy datasets (12)</a></li>
+          <li><a href="/custom-data-collection/">custom capture</a></li>
+          <li><a href="/sell-data/">sell data to AI</a></li>
+          <li><a href="/sell-data/calculator/">data value calculator</a></li>
+          <li><a href="/about/">about</a></li>
+          <li><a href="/contact/#sample">request a sample</a></li>
+        </ul>
+        <div class="concierge-meta">
+          <div class="concierge-meta-block">
+            <strong>Direct Founder Line</strong>
+            <a href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>
+          </div>
+          <div class="concierge-meta-block">
+            <strong>Guides &amp; Legal</strong>
+            <div class="concierge-sublinks">
+              <a href="/guides/ai-data-licensing-guide/">data licensing</a>
+              <a href="/templates/ai-training-data-consent-release/">consent template</a>
+              <a href="/glossary/">glossary</a>
+              <a href="/data-ethics/">data ethics</a>
+              <a href="/security/">security</a>
+              <a href="/manifest.json">manifest.json</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="concierge-foot">recorded by us. never scraped. built for buyers and data partners.</div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="section-blue hatched-rails hero-seo">
+      <canvas class="pixel-cloud-canvas" data-seed="47" data-cell="8" aria-hidden="true"></canvas>
+      <div class="section-inner">
+        <div class="container">
+          <nav class="breadcrumb-mono" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/sell-data/">Sell Data</a> / <strong>Exclusive vs Non-Exclusive Licensing</strong></nav>
+          <h1 class="seo-h1">What is a non-exclusive license vs exclusive AI buyout? <span class="corner-frame"><svg class="corner-plus tl" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus tr" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus bl" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus br" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>verdict</span></h1>
+          <p class="seo-hero-sub">Clear commercial decision table comparing non-exclusive data licensing, 100% exclusive IP buyouts, and aggregator revenue share for data owners and frontier AI teams.</p>
+          <div class="dataset-hero-actions">
+            <a class="btn btn-white" href="/sell-data/#submit">Discuss Licensing Terms &rarr;</a>
+            <a class="btn btn-outline-white" href="/sell-data/calculator/">Run Readiness Estimator</a>
+          </div>
+          <div class="dataset-hero-meta">Covers ownership retention, repeat monetization, 30-day certified deletion on buyouts, and exclusivity windows.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-wave-wrap" aria-hidden="true">
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#0b21e2" data-bottom="#ffffff" data-solid-edge="top" data-seed="7" data-scatter="0.5"></canvas>
+    </div>
+
+    <section class="section-white" style="padding-block: 0; border-block-end: 1px solid var(--line);">
+      <div class="container">
+        <div class="kpi-strip">
+          <div>
+            <div class="kpi-num">3 Models</div>
+            <div class="kpi-desc">Non-exclusive license, 100% exclusive buyout, or aggregator rev-share</div>
+          </div>
+          <div>
+            <div class="kpi-num">100% Retained</div>
+            <div class="kpi-desc">Underlying ownership stays with you under non-exclusive terms</div>
+          </div>
+          <div>
+            <div class="kpi-num">30-Day Purge</div>
+            <div class="kpi-desc">Certified deletion after QA acceptance on BFL exclusive buyouts</div>
+          </div>
+          <div>
+            <div class="kpi-num">Time-Boxed</div>
+            <div class="kpi-desc">Hybrid option: 6-12 month exclusive window before wider licensing</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="seo-content-section">
+      <div class="container">
+        <div class="geo-top-stack">
+          <div class="tldr-box">
+            <div class="tldr-label">TL;DR: Upfront Verdict (Who Should Pick What)</div>
+            <ul class="tldr-list">
+              <li><strong>Pick a Non-Exclusive Data License if:</strong> You own evergreen B-roll, multi-language voice, or operational archives you want to keep using internally and license to multiple AI labs over time.</li>
+              <li><strong>Pick a 100% Exclusive Buyout if:</strong> You want maximum guaranteed upfront cash from a single frontier lab that requires competitive data isolation and certified post-delivery deletion.</li>
+              <li><strong>Pick Time-Bounded Exclusivity if:</strong> A buyer demands a temporary head start (typically 6 to 12 months) without paying permanent buyout multiples.</li>
+              <li><strong>Avoid open-ended Aggregator Rev-Share if:</strong> You own high-value B2B industrial or call-center data and cannot afford opaque reporting, unpredictable buyer demand, or bundled non-transparent pricing.</li>
+            </ul>
+          </div>
+          <div class="answer-first">
+            <div class="answer-first-label">Direct Answer</div>
+            <p>What is a non-exclusive license in AI data? A non-exclusive data license grants an AI company commercial permission to train models on your video, audio, or text while you retain full copyright ownership and remain free to license the exact same dataset to additional buyers. By contrast, an exclusive buyout transfers or restricts commercial AI training rights to a single buyer in exchange for a higher upfront fee and strict deletion of seller copies after delivery.</p>
+          </div>
+        </div>
+
+        <div class="seo-layout">
+          <article class="seo-article">
+<h2>Non-Exclusive License vs Exclusive Buyout vs Revenue Share</h2>
+            <p>Every commercial AI dataset contract revolves around one question: can the data owner sell the same recording twice? The comparison table below breaks down ownership, pricing structure, operational risk, and ideal use cases across the three main deal structures.</p>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Decision Factor</th>
+                    <th>Non-Exclusive License</th>
+                    <th>100% Exclusive Buyout</th>
+                    <th>Aggregator Revenue Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-primary">Copyright Ownership</td>
+                    <td>Data owner keeps 100% ownership and internal business use</td>
+                    <td>Single buyer holds exclusive AI training rights (or full IP assignment)</td>
+                    <td>Data owner retains ownership, but aggregator controls distribution</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Can You License to Other Labs?</td>
+                    <td>Yes, simultaneously to multiple AI teams</td>
+                    <td>No; seller must never resell or reuse files for other AI clients</td>
+                    <td>Only inside that platform's terms; some restrict parallel brokers</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Payout Profile</td>
+                    <td>Lower per-deal fee, repeatable across multiple buyers</td>
+                    <td>Highest single upfront contract value, guaranteed on QA pass</td>
+                    <td>Zero upfront cash; split paid only when and if the broker closes deals</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Post-Delivery Deletion</td>
+                    <td>Not required; seller maintains master archive</td>
+                    <td>Standard; Bharat Frontier Labs executes 30-day certified deletion after QA acceptance</td>
+                    <td>Rare; platform hosts and bundles files indefinitely</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Best For (Sellers)</td>
+                    <td>Studios, stock archives, multi-language voice libraries, large BPO corpora</td>
+                    <td>Bespoke factory capture runs, proprietary task demos, sellers wanting one clean exit</td>
+                    <td>Solo creators with small miscellaneous clips who lack B2B sales bandwidth</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Best For (AI Buyers)</td>
+                    <td>Cost-efficient pretraining and broad domain expansion</td>
+                    <td>Competitive post-training, custom robotics benchmarks, and defensible model moats</td>
+                    <td>Broad consumer visual variety with minimal custom capture spec</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>When Does a Non-Exclusive Data License Beat an Exclusive Buyout?</h2>
+            <p>Choose a non-exclusive license whenever your archive has durable demand across multiple industries. Multi-accent Indian conversational speech, clean 48kHz studio voice stems, general warehouse picking, and high-resolution outdoor or workshop video appeal to robotics labs, speech teams, and generative video developers alike.</p>
+            <p>Under a non-exclusive agreement, you also preserve complete freedom to keep using your footage or audio inside your own company workflows. Enterprise archive holders reviewing repeat monetization paths can inspect our <a href="/sell-data/enterprise-data-licensing/">enterprise AI data broker and licensing model</a> or map specific clauses inside our <a href="/guides/ai-data-licensing-guide/">AI data licensing guide</a>.</p>
+
+            <h2>When Should You Negotiate an Exclusive Buyout or Time-Bounded Window?</h2>
+            <p>Frontier labs pay a meaningful premium for exclusivity when a dataset directly solves a bottleneck on their roadmap, such as specialized bimanual assembly tasks, bespoke defect classes, or proprietary voice personas. In those cases, the buyer does not want a rival model trained on identical trajectories six weeks later.</p>
+            <p>If a buyer asks for exclusivity, clarify two terms before signing:</p>
+            <ul>
+              <li><strong>Permanent buyout vs exclusive window:</strong> A 6-to-12-month exclusive window gives the buyer a real training lead while letting the archive owner reopen non-exclusive licensing later. Permanent buyouts should be priced accordingly because future licensing revenue drops to zero.</li>
+              <li><strong>Isolation and certified purge guarantees:</strong> Serious buyers audit how exclusive files are stored and deleted. On Bharat Frontier Labs exclusive commissions, media lives in single-tenant cloud prefixes and undergoes 30-day certified deletion after written QA acceptance, detailed on our <a href="/security/">dataset security and exclusive isolation page</a>.</li>
+            </ul>
+
+            <h2>How Does Revenue Share Compare Against Direct B2B Deals?</h2>
+            <p>Creator-facing aggregators frequently pitch non-exclusive revenue share: you upload raw drives, and the broker splits net licensing receipts when a buyer selects your clips. That setup works for independent videographers with unindexed B-roll who do not want to manage legal redlines. Compare aggregator structures in our breakdown of <a href="/compare/troveo-fileyield-newsflare-alternatives/">Troveo, Versos, FileYield, and Newsflare alternatives</a>.</p>
+            <p>For factories, studios, and enterprises holding 100+ hours of domain-specific footage or audio, direct upfront licensing or structured buyouts usually outperform passive rev-share because payout timing is fixed on delivery and QA acceptance rather than waiting on third-party bundling. Test how exclusivity affects licensing readiness in our <a href="/sell-data/calculator/">AI data value estimator</a>, or send your archive brief directly via our <a href="/sell-data/">sell data intake page</a>.</p>
+
+            <div class="tradeoff-box">
+              <div class="tradeoff-title">Honest Tradeoffs to Watch Before Signing Any Data License</div>
+              <ul>
+                <li><strong>Never grant perpetual exclusivity for rev-share money:</strong> If a platform demands exclusive rights to represent your footage without a guaranteed minimum upfront fee, you lock up your archive with zero downside protection.</li>
+                <li><strong>Scope exclusivity narrowly by modality or use case:</strong> A studio licensing raw B-roll for AI training should state clearly that exclusivity applies only to machine learning training, not traditional broadcast, film, or internal marketing use.</li>
+                <li><strong>Clarify derivative model weights upfront:</strong> Even under a time-limited or revocable license, AI labs require irrevocable rights to keep weights already trained during the license term, because unlearning a single archive from a deployed foundation model is rarely practical.</li>
+              </ul>
+            </div>
+        <section class="seo-faq-section" id="faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>What is a non-exclusive license for AI training data?</summary>
+            <div class="faq-item-body"><p>A non-exclusive license gives an AI buyer commercial rights to train and deploy models using your dataset while you keep full ownership of the underlying files and stay free to license the same data to other buyers.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Does an exclusive AI data buyout mean I lose rights to use my footage in regular business?</summary>
+            <div class="faq-item-body"><p>Only if the contract assigns full copyright rather than exclusive AI-training rights. Most enterprises grant exclusive machine learning training rights while explicitly reserving internal operations, QA, or traditional media rights.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What is a time-bounded exclusivity window?</summary>
+            <div class="faq-item-body"><p>A time-bounded exclusive window prevents the data owner from licensing the dataset to competing AI buyers for a fixed period, such as 6 or 12 months, after which non-exclusive licensing to additional buyers is permitted.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>If a non-exclusive license expires, does the AI lab have to delete its trained model?</summary>
+            <div class="faq-item-body"><p>In standard commercial AI contracts, no. Even when future ingestion stops at term end, buyers require perpetual rights to retain and deploy model weights already trained during the active license window.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How does Bharat Frontier Labs verify deletion on 100% exclusive buyouts?</summary>
+            <div class="faq-item-body"><p>Exclusive datasets are isolated in single-tenant cloud prefixes during delivery. Within 30 days of written buyer QA acceptance, all production media copies are purged from BFL infrastructure, retaining only minimal hashed legal release logs required by law.</p></div>
+          </details>
+          </div>
+        </section>
+            <div class="author-stamp">
+              <span><strong>Authored &amp; verified by:</strong> Bharat Frontier Labs Field &amp; Data Engineering Team</span>
+              <span><strong>Standard:</strong> Provenance v2.0 &middot; Updated 2026-12-20</span>
+            </div>
+          </article>
+
+          <aside class="seo-sidebar" aria-label="Key details and action">
+            <div class="sidebar-card is-cobalt">
+              <div class="sidebar-eyebrow">Deal Structuring</div>
+              <h2 class="sidebar-title">Compare custom deal terms</h2>
+              <p class="sidebar-desc">Tell us whether you prefer a non-exclusive license, time-boxed window, or 100% exclusive buyout for your archive.</p>
+              <a class="btn btn-cobalt" href="/sell-data/#submit">Submit Archive Brief &rarr;</a>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-eyebrow">Verified Specs</div>
+              <div class="kv-list">
+              <div class="kv-row"><span class="k">Non-Exclusive</span><span class="v">Keep Ownership, Multi-Buyer</span></div>
+              <div class="kv-row"><span class="k">Exclusive Buyout</span><span class="v">Single Buyer, Upfront Fee</span></div>
+              <div class="kv-row"><span class="k">Purge Standard</span><span class="v">30-Day Deletion Post-QA</span></div>
+              <div class="kv-row"><span class="k">First Reply</span><span class="v">&lt; 12 Hours (PST/EST)</span></div>
+              </div>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-eyebrow">Connected Pages</div>
+              <ul class="sidebar-links">
+              <li><a href="/sell-data/">Sell Data to AI Companies</a></li>
+              <li><a href="/sell-data/enterprise-data-licensing/">AI Data Broker &amp; Enterprise Archive Licensing Partner</a></li>
+              <li><a href="/sell-data/calculator/">AI Training Data Value Calculator</a></li>
+              <li><a href="/guides/ai-data-licensing-guide/">AI Data Licensing Guide</a></li>
+              <li><a href="/compare/troveo-fileyield-newsflare-alternatives/">Troveo, Versos, FileYield &amp; Newsflare Alternatives (2026)</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-section" aria-labelledby="related-heading">
+      <div class="container">
+        <h2 id="related-heading" class="section-h2" style="font-size:clamp(28px,3.2vw,42px);">related specifications &amp; guides.</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/sell-data/">
+            <span class="related-tag">SELL / PILLAR HUB</span>
+            <h3 class="related-title">Sell Data to AI Companies</h3>
+            <p class="related-desc">Sell or license raw video, factory footage, voice recordings, or company archives to AI labs. Clear rights required. Fast review.</p>
+          </a>
+          <a class="related-card" href="/sell-data/enterprise-data-licensing/">
+            <span class="related-tag">SELL / SELLER VERTICAL</span>
+            <h3 class="related-title">AI Data Broker &amp; Enterprise Archive Licensing Partner</h3>
+            <p class="related-desc">Partner with an AI data broker for B2B factories, BPOs, studios, and companies licensing proprietary video, audio, or document data.</p>
+          </a>
+          <a class="related-card" href="/sell-data/calculator/">
+            <span class="related-tag">SELL / INTERACTIVE TOOL</span>
+            <h3 class="related-title">AI Training Data Value Calculator</h3>
+            <p class="related-desc">Estimate sourced 2026 market ranges and licensing readiness for raw video, voice, and archive datasets before pitching AI labs.</p>
+          </a>
+          <a class="related-card" href="/guides/ai-data-licensing-guide/">
+            <span class="related-tag">BOTH / GUIDE</span>
+            <h3 class="related-title">AI Data Licensing Guide</h3>
+            <p class="related-desc">Complete guide to AI data licensing for frontier labs and data owners: train-rights clauses, chain of title, buyouts, and indemnity.</p>
+          </a>
+          <a class="related-card" href="/compare/troveo-fileyield-newsflare-alternatives/">
+            <span class="related-tag">SELL / COMPARISON</span>
+            <h3 class="related-title">Troveo, Versos, FileYield &amp; Newsflare Alternatives (2026)</h3>
+            <p class="related-desc">Compare Troveo AI, Versos AI, FileYield, Newsflare, and Wirestock for video and industrial data owners seeking direct AI licensing.</p>
+          </a>
+          <a class="related-card" href="/security/">
+            <span class="related-tag">BOTH / TRUST BRIDGE</span>
+            <h3 class="related-title">AI Dataset Security &amp; Exclusive Isolation</h3>
+            <p class="related-desc">Single-tenant exclusive capture prefixes, AES-256 encryption, TLS 1.3 S3/GCS bucket delivery, SHA-256 checksums, and 30-day purge.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-wave-wrap" aria-hidden="true">
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#f5f7ff" data-bottom="#07169e" data-solid-edge="bottom" data-seed="83" data-scatter="0.5"></canvas>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div>
+            <a class="site-logo" href="/">
+              <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+              </svg>
+              <span>bharat frontier</span>
+            </a>
+            <br>
+            <a class="footer-founder-line" href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>
+          </div>
+          <div class="footer-stamp">
+            <strong>recorded by us. never scraped.</strong>
+            <span>Consented real-world factory video, robotics POV, and 22-language Indian voice datasets for frontier AI labs and vetted data partners.</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Buy AI Data</h2>
+          <ul class="footer-links">
+            <li><a href="/datasets/">all 12 datasets</a></li>
+            <li><a href="/datasets/manufacturing-video/">manufacturing video</a></li>
+            <li><a href="/datasets/egocentric-robotics-video/">egocentric robotics</a></li>
+            <li><a href="/datasets/indic-voice/">indic voice (22 langs)</a></li>
+            <li><a href="/datasets/indic-handwriting-ocr/">handwriting &amp; OCR</a></li>
+            <li><a href="/custom-data-collection/">custom capture</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Sell AI Data</h2>
+          <ul class="footer-links">
+            <li><a href="/sell-data/">sell data to AI labs</a></li>
+            <li><a href="/sell-data/video/">sell video footage</a></li>
+            <li><a href="/sell-data/factory-warehouse-video/">factory &amp; warehouse video</a></li>
+            <li><a href="/sell-data/voice-call-center-audio/">voice &amp; call audio</a></li>
+            <li><a href="/sell-data/enterprise-data-licensing/">enterprise data broker</a></li>
+            <li><a href="/sell-data/calculator/">data value calculator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Guides &amp; Trust</h2>
+          <ul class="footer-links">
+            <li><a href="/guides/ai-data-licensing-guide/">AI data licensing guide</a></li>
+            <li><a href="/templates/ai-training-data-consent-release/">consent release template</a></li>
+            <li><a href="/compare/best-ai-training-data-providers/">top AI data providers</a></li>
+            <li><a href="/glossary/">AI data glossary</a></li>
+            <li><a href="/data-ethics/">data ethics</a></li>
+            <li><a href="/security/">security</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>copyright &copy; 2026 Bharat Frontier Labs.</span>
+        <div class="footer-bottom-links">
+          <a href="/about/">about</a>
+          <a href="/contact/#sample">request sample</a>
+          <a href="/privacy/">privacy</a>
+          <a href="/terms/">terms</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/pixel-canvas.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

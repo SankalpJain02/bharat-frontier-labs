@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b21e2">
+  <title>Indian-English TTS &amp; Speech Dataset | 1,600 Hrs 48kHz WAV</title>
+  <meta name="description" content="1,600 hours of anechoic 48kHz studio speech from 420 consented Indian voice actors with emotion, prosody, and perpetual voice rights.">
+  <link rel="canonical" href="https://bharatfrontierlabs.com/datasets/voice/indian-english-tts-dataset/">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Indian-English TTS &amp; Speech Dataset | 1,600 Hrs 48kHz WAV">
+  <meta property="og:description" content="1,600 hours of anechoic 48kHz studio speech from 420 consented Indian voice actors with emotion, prosody, and perpetual voice rights.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bharatfrontierlabs.com/datasets/voice/indian-english-tts-dataset/">
+  <meta property="og:image" content="https://bharatfrontierlabs.com/assets/images/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Indian-English TTS &amp; Speech Dataset | 1,600 Hrs 48kHz WAV">
+  <meta name="twitter:description" content="1,600 hours of anechoic 48kHz studio speech from 420 consented Indian voice actors with emotion, prosody, and perpetual voice rights.">
+  <meta name="twitter:image" content="https://bharatfrontierlabs.com/assets/images/og-card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/seo-pages.css">
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1925860675513961');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1925860675513961&ev=PageView&noscript=1" alt=""></noscript>
+  <!-- End Meta Pixel Code -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bharatfrontierlabs.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://bharatfrontierlabs.com/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Indic Voice",
+      "item": "https://bharatfrontierlabs.com/datasets/indic-voice/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Indian-English TTS Dataset",
+      "item": "https://bharatfrontierlabs.com/datasets/voice/indian-english-tts-dataset/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Expressive Indian-English 48kHz Studio TTS Dataset",
+  "description": "1,600 hours of anechoic 48kHz 24-bit WAV studio speech from 420 consented Indian voice actors across emotional registers, whispers, laughter, and technical jargon with perpetual commercial voice rights.",
+  "url": "https://bharatfrontierlabs.com/datasets/voice/indian-english-tts-dataset/",
+  "keywords": [
+    "tts dataset",
+    "indian english speech dataset",
+    "indian english tts dataset",
+    "expressive Indian voice dataset"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Bharat Frontier Labs",
+    "url": "https://bharatfrontierlabs.com"
+  },
+  "license": "https://bharatfrontierlabs.com/terms/",
+  "isAccessibleForFree": false,
+  "spatialCoverage": "India (Bengaluru and Mumbai acoustic studios; pan-India regional accents)",
+  "measurementTechnique": "Anechoic studio capture on calibrated Neumann and Sennheiser microphone chains under signed bilingual commercial voice-synthesis consent releases"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do the voice-actor releases explicitly permit commercial voice cloning and neural TTS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every voice actor signs a standalone bilingual written release explicitly authorizing worldwide commercial AI training, neural speech synthesis, and derived model weights, with direct bank or UPI compensation above local market rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What emotional styles and paralinguistic cues are tagged in the 1,600-hour dataset?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Recordings span neutral conversational speech, expressive warmth, empathy, formal enterprise narration, urgency, whispers, laughter, and Indian technical, financial, and medical jargon, paired with JSONL prosody and emotion tags."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we license exclusive voices that no competing TTS lab can train on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both 100% exclusive IP buyouts of dedicated studio voice subsets and custom single-speaker studio recording runs are available, backed by single-tenant cloud delivery and 30-day certified deletion after QA acceptance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What sample rate and bit depth are delivered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All studio masters ship as uncompressed 48kHz 24-bit WAV files packaged with PyTorch WebDataset (.tar), Parquet, and JSONL manifests via AWS S3, Google Cloud Storage, or Azure Blob Storage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly can our speech team evaluate the acoustic quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Request a sample on our contact page and receive 10 unedited raw minutes of 48kHz studio WAV audio plus full metadata schema within 24 hours at no charge."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/" aria-label="Bharat Frontier Labs home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2V26M3 8.3L25 19.7M25 8.3L3 19.7" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+          <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+        </svg>
+        <span>bharat frontier</span>
+      </a>
+      <div class="cred-nav-box">
+        <a class="cred-nav-secondary" href="/sell-data/">Sell Data</a>
+        <a class="cred-nav-cta" href="/contact/#sample">Request Sample</a>
+        <button class="cred-menu-trigger" type="button" popovertarget="concierge-menu" popovertargetaction="toggle" aria-controls="concierge-menu" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5.5h16M2 10h16M2 14.5h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="concierge-menu" class="concierge-drawer" popover="auto" aria-label="Site navigation">
+    <div class="concierge-inner">
+      <div class="concierge-top">
+        <a class="site-logo" href="/"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2V26M3 8.3L25 19.7M25 8.3L3 19.7" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+          <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+        </svg><span>bharat frontier</span></a>
+        <button class="concierge-close" type="button" popovertarget="concierge-menu" popovertargetaction="hide" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="concierge-grid">
+        <ul class="concierge-links">
+          <li><a href="/">home</a></li>
+          <li><a href="/datasets/">buy datasets (12)</a></li>
+          <li><a href="/custom-data-collection/">custom capture</a></li>
+          <li><a href="/sell-data/">sell data to AI</a></li>
+          <li><a href="/sell-data/calculator/">data value calculator</a></li>
+          <li><a href="/about/">about</a></li>
+          <li><a href="/contact/#sample">request a sample</a></li>
+        </ul>
+        <div class="concierge-meta">
+          <div class="concierge-meta-block">
+            <strong>Direct Founder Line</strong>
+            <a href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>
+          </div>
+          <div class="concierge-meta-block">
+            <strong>Guides &amp; Legal</strong>
+            <div class="concierge-sublinks">
+              <a href="/guides/ai-data-licensing-guide/">data licensing</a>
+              <a href="/templates/ai-training-data-consent-release/">consent template</a>
+              <a href="/glossary/">glossary</a>
+              <a href="/data-ethics/">data ethics</a>
+              <a href="/security/">security</a>
+              <a href="/manifest.json">manifest.json</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="concierge-foot">recorded by us. never scraped. built for buyers and data partners.</div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="section-blue hatched-rails hero-seo">
+      <canvas class="pixel-cloud-canvas" data-seed="93" data-cell="8" aria-hidden="true"></canvas>
+      <div class="section-inner">
+        <div class="container">
+          <nav class="breadcrumb-mono" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/datasets/">Datasets</a> / <a href="/datasets/indic-voice/">Indic Voice</a> / <strong>Indian-English TTS Dataset</strong></nav>
+          <h1 class="seo-h1">Indian-English TTS dataset in 48kHz studio WAV, <span class="corner-frame"><svg class="corner-plus tl" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus tr" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus bl" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus br" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>1,600 hrs</span></h1>
+          <p class="seo-hero-sub">1,600 hours of anechoic 48kHz 24-bit studio recordings from 420 consented Indian voice actors across emotional registers, whispers, laughter, and technical jargon.</p>
+          <div class="dataset-hero-actions">
+            <a class="btn btn-white" href="/contact/?dataset=expressive-tts-studio#sample">Request 10-Min Studio TTS Sample &rarr;</a>
+            <a class="btn btn-outline-white" href="/data-ethics/">Read Data Ethics &amp; Voice Consent</a>
+          </div>
+          <div class="dataset-hero-meta">Neumann / Sennheiser capture chain | Bengaluru &amp; Mumbai studios | Perpetual commercial voice rights | 24h free 10-min raw sample.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-wave-wrap" aria-hidden="true">
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#0b21e2" data-bottom="#ffffff" data-solid-edge="top" data-seed="7" data-scatter="0.5"></canvas>
+    </div>
+
+    <section class="section-white" style="padding-block: 0; border-block-end: 1px solid var(--line);">
+      <div class="container">
+        <div class="kpi-strip">
+          <div>
+            <div class="kpi-num">1,600</div>
+            <div class="kpi-desc">hours of anechoic 48kHz 24-bit Indian-English studio WAV recordings</div>
+          </div>
+          <div>
+            <div class="kpi-num">420</div>
+            <div class="kpi-desc">consented professional and everyday Indian voice actors paid directly</div>
+          </div>
+          <div>
+            <div class="kpi-num">&gt;32 dB</div>
+            <div class="kpi-desc">studio signal-to-noise floor on Neumann / Sennheiser mic chains</div>
+          </div>
+          <div>
+            <div class="kpi-num">24h</div>
+            <div class="kpi-desc">free 10-minute unedited studio WAV sample plus prosody JSONL</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="seo-content-section">
+      <div class="container">
+        <div class="geo-top-stack">
+          <div class="tldr-box">
+            <div class="tldr-label">TL;DR SPEC LEDGER</div>
+            <p>1,600 hours of anechoic 48kHz 24-bit WAV studio speech captured from 420 directly paid Indian voice actors in Bengaluru and Mumbai, cleared explicitly for commercial neural TTS, expressive voice synthesis, and enterprise dubbing.</p><ul class="tldr-list"><li><strong>Volume &amp; Talent:</strong> 1,600 hours across 420 professional and everyday Indian voice actors (ages 18-68).</li><li><strong>Recording Chain:</strong> Treated anechoic booths (SNR &gt; 32 dB) using calibrated Neumann and Sennheiser microphones.</li><li><strong>Expressive Range:</strong> Neutral narration, conversational warmth, empathy, urgency, whispers, laughter, and Indian technical/financial jargon.</li><li><strong>Rights &amp; Exclusivity:</strong> Written bilingual releases explicitly granting perpetual commercial voice-synthesis rights; 100% exclusive buyout available.</li></ul>
+          </div>
+          <div class="answer-first">
+            <div class="answer-first-label">Direct Answer</div>
+            <p>A commercial Indian-English TTS dataset requires ultra-clean 48kHz studio acoustics, diverse regional Indian accents, expressive prosody tags, and explicit written voice-synthesis clearances from every speaker. Bharat Frontier Labs offers 1,600 hours of anechoic 48kHz 24-bit WAV recordings from 420 consented Indian voice actors captured in Bengaluru and Mumbai on Neumann and Sennheiser chains, paired with word-level timestamps, emotion tags, and perpetual commercial voice rights. Voice AI labs can audition 10 unedited raw studio minutes within 24 hours at zero cost.</p>
+          </div>
+        </div>
+
+        <div class="seo-layout">
+          <article class="seo-article">
+      <h2>Why do Western TTS models sound unnatural on Indian-English voice agents?</h2>
+      <p>Most foundation speech synthesis models are overwhelmingly trained on US and UK audiobooks. When deployed for Indian customer support, banking, edtech, or enterprise copilots, they mispronounce Indian personal names, city corridors, acronyms (UPI, GST, NEFT, IFSC), and lakh/crore numerals while flattening the rhythmic prosody listeners expect.</p>
+      <p>Scraping public interviews or webinars cannot fix this: compressed web audio introduces room echo, codec artifacts, and severe voice-likeness legal exposure. Training production neural TTS and zero-shot voice cloning requires studio-isolated 48kHz waveforms backed by explicit voice-synthesis contracts.</p>
+
+      <h2>What are the verified specifications of Bharat Frontier Labs' Indian-English TTS corpus?</h2>
+      <p>Every session in this 1,600-hour studio corpus is recorded in Bengaluru and Mumbai inside treated acoustic rooms and packaged directly for PyTorch WebDataset or Parquet ingestion.</p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>Verified Detail</th>
+              <th>Why It Matters for Neural TTS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-primary">Total Studio Volume</td>
+              <td class="col-mono">1,600 hours</td>
+              <td>Sufficient scale for multi-speaker pretraining and expressive zero-shot cloning</td>
+            </tr>
+            <tr>
+              <td class="col-primary">Speaker Roster</td>
+              <td class="col-mono">420 unique Indian voice actors</td>
+              <td>Balances trained studio narrators and everyday natural Indian-English cadence</td>
+            </tr>
+            <tr>
+              <td class="col-primary">Audio Format &amp; Chain</td>
+              <td class="col-mono">48kHz 24-bit uncompressed WAV</td>
+              <td>Neumann / Sennheiser studio chain; preserves high-frequency breath and sibilance</td>
+            </tr>
+            <tr>
+              <td class="col-primary">Acoustic Environment</td>
+              <td class="col-mono">Anechoic studio (SNR &gt; 32 dB)</td>
+              <td>Eliminates reverberation bleed so vocoders synthesize crisp output</td>
+            </tr>
+            <tr>
+              <td class="col-primary">Prosody &amp; Paralinguistics</td>
+              <td>Emotion tags, whispers, laughter, conversational pauses</td>
+              <td>Prevents robotic flat delivery in conversational AI voice agents</td>
+            </tr>
+            <tr>
+              <td class="col-primary">Commercial Voice Rights</td>
+              <td>Signed bilingual releases (18+), direct pay</td>
+              <td>Explicitly authorizes commercial AI training and perpetual voice synthesis</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How does this TTS studio dataset fit with ASR and multilingual Indic speech?</h2>
+      <p>Full-duplex voice agents need two complementary acoustic domains: ultra-clean studio speech to drive the TTS synthesizer, and messy real-world telephony speech to harden the ASR listener. Engineering teams commonly license this 1,600-hour Indian-English studio pack alongside our <a href="/datasets/noisy-call-center-audio/">3,400-hour noisy call center audio dataset</a> and our <a href="/datasets/voice/hinglish-hindi-speech-dataset/">Hinglish and Hindi speech dataset</a>.</p>
+      <p>If your product serves regional Indian languages beyond Indian-English, the full <a href="/datasets/indic-voice/">11,500+ hour Indic voice catalog</a> extends coverage across 22 Indian languages from 9,400+ consented speakers. You can also review end-to-end voice agent architecture benchmarks in our <a href="/use-cases/real-time-voice-agents-indian-asr/">speech data guide for Indian voice agents</a>.</p>
+
+      <h2>How are voice-actor consent and voice-cloning rights verified?</h2>
+      <p>Voice likeness is one of the highest-scrutiny compliance areas in enterprise AI procurement. Under our <a href="/data-ethics/">data ethics and consent standard</a>, every one of the 420 voice actors completes 18+ identity verification, receives direct bank or UPI compensation above local studio rates, and signs a standalone written release in English and their mother tongue explicitly consenting to commercial AI training and synthetic voice modeling.</p>
+      <p>Each delivered WAV shard links via <code>utteranceId</code> to its hashed consent record, studio chain log, and SHA-256 checksum. Buyer legal teams can audit anonymized release documentation under NDA before training begins.</p>
+
+      <div class="tradeoff-box">
+        <div class="tradeoff-title">Honest Tradeoffs: What This Studio TTS Corpus Is (and Is Not) Built For</div>
+        <ul>
+          <li><strong>Built for TTS, not noisy-channel ASR:</strong> Anechoic SNR &gt; 32 dB recordings produce crisp neural vocoders, but training an ASR listener exclusively on clean studio audio will underperform on 8kHz mobile calls or loud streets. Pair with our noisy call-center corpus for ASR.</li>
+          <li><strong>Catalog voices vs single-brand exclusive voices:</strong> The 1,600-hour corpus supports non-exclusive licensing or exclusive slice buyouts. If your brand needs a dedicated, never-shared hero voice actor recorded for 20-50 hours on custom scripts, book a 10-day custom studio capture run instead.</li>
+          <li><strong>Accent focus:</strong> Speakers cover pan-India urban and regional Indian-English accents (North, South, West, and East India); teams targeting US General American or UK Received Pronunciation should source domestic Western studios.</li>
+        </ul>
+      </div>
+
+      <h2>How do you audition the raw 48kHz studio stems?</h2>
+      <p>Inspect real breath detail, noise floor, and prosody labeling in your own audio workstation before licensing. <a href="/contact/?dataset=expressive-tts-studio#sample">Request a free 10-minute raw studio WAV sample</a> and receive unedited 48kHz 24-bit stems with JSONL emotion and timestamp metadata inside 24 hours.</p>
+        <section class="seo-faq-section" id="faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>Do the voice-actor releases explicitly permit commercial voice cloning and neural TTS?</summary>
+            <div class="faq-item-body"><p>Yes. Every voice actor signs a standalone bilingual written release explicitly authorizing worldwide commercial AI training, neural speech synthesis, and derived model weights, with direct bank or UPI compensation above local market rates.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What emotional styles and paralinguistic cues are tagged in the 1,600-hour dataset?</summary>
+            <div class="faq-item-body"><p>Recordings span neutral conversational speech, expressive warmth, empathy, formal enterprise narration, urgency, whispers, laughter, and Indian technical, financial, and medical jargon, paired with JSONL prosody and emotion tags.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can we license exclusive voices that no competing TTS lab can train on?</summary>
+            <div class="faq-item-body"><p>Yes. Both 100% exclusive IP buyouts of dedicated studio voice subsets and custom single-speaker studio recording runs are available, backed by single-tenant cloud delivery and 30-day certified deletion after QA acceptance.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What sample rate and bit depth are delivered?</summary>
+            <div class="faq-item-body"><p>All studio masters ship as uncompressed 48kHz 24-bit WAV files packaged with PyTorch WebDataset (.tar), Parquet, and JSONL manifests via AWS S3, Google Cloud Storage, or Azure Blob Storage.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How quickly can our speech team evaluate the acoustic quality?</summary>
+            <div class="faq-item-body"><p>Request a sample on our contact page and receive 10 unedited raw minutes of 48kHz studio WAV audio plus full metadata schema within 24 hours at no charge.</p></div>
+          </details>
+          </div>
+        </section>
+            <div class="author-stamp">
+              <span><strong>Authored &amp; verified by:</strong> Bharat Frontier Labs Field &amp; Data Engineering Team</span>
+              <span><strong>Standard:</strong> Provenance v2.0 &middot; Updated 2026-12-20</span>
+            </div>
+          </article>
+
+          <aside class="seo-sidebar" aria-label="Key details and action">
+            <div class="sidebar-card is-cobalt">
+              <div class="sidebar-eyebrow">48KHZ STUDIO SAMPLE</div>
+              <h2 class="sidebar-title">Audition 10 Raw Studio Minutes</h2>
+              <p class="sidebar-desc">Inspect unedited 48kHz 24-bit Indian-English WAV stems and prosody JSONL from our Bengaluru and Mumbai booths within 24 hours, free.</p>
+              <a class="btn btn-cobalt" href="/contact/?dataset=expressive-tts-studio#sample">Request TTS Sample &rarr;</a>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-eyebrow">Verified Specs</div>
+              <div class="kv-list">
+              <div class="kv-row"><span class="k">Studio Volume</span><span class="v">1,600 hrs anechoic 48kHz WAV</span></div>
+              <div class="kv-row"><span class="k">Voice Talent</span><span class="v">420 consented Indian voice actors</span></div>
+              <div class="kv-row"><span class="k">Mic Chain</span><span class="v">Neumann / Sennheiser (SNR &gt;32 dB)</span></div>
+              <div class="kv-row"><span class="k">Rights Scope</span><span class="v">Perpetual commercial voice rights</span></div>
+              </div>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-eyebrow">Connected Pages</div>
+              <ul class="sidebar-links">
+              <li><a href="/datasets/indic-voice/">Indian Voice &amp; Speech Dataset</a></li>
+              <li><a href="/datasets/voice/hinglish-hindi-speech-dataset/">Hinglish &amp; Hindi Speech Dataset</a></li>
+              <li><a href="/datasets/noisy-call-center-audio/">Call Center &amp; Audio Annotation Dataset</a></li>
+              <li><a href="/use-cases/real-time-voice-agents-indian-asr/">Speech Data for Indian Voice Agents, Barge-In &amp; Noisy ASR</a></li>
+              <li><a href="/data-ethics/">AI Data Ethics, Consent &amp; Provenance</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-section" aria-labelledby="related-heading">
+      <div class="container">
+        <h2 id="related-heading" class="section-h2" style="font-size:clamp(28px,3.2vw,42px);">related specifications &amp; guides.</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/datasets/indic-voice/">
+            <span class="related-tag">BUY / DATASET SPOKE</span>
+            <h3 class="related-title">Indian Voice &amp; Speech Dataset</h3>
+            <p class="related-desc">11,500+ hours of consented Indian voice and audio datasets across 22 languages from 9,400+ speakers. 48kHz studio and 8kHz telephony.</p>
+          </a>
+          <a class="related-card" href="/datasets/voice/hinglish-hindi-speech-dataset/">
+            <span class="related-tag">BUY / LANGUAGE SPOKE</span>
+            <h3 class="related-title">Hinglish &amp; Hindi Speech Dataset</h3>
+            <p class="related-desc">Consented unscripted Hinglish and Hindi conversational and studio audio with dual-channel barge-in, dialects, and commercial releases.</p>
+          </a>
+          <a class="related-card" href="/datasets/noisy-call-center-audio/">
+            <span class="related-tag">BUY / DATASET SPOKE</span>
+            <h3 class="related-title">Call Center &amp; Audio Annotation Dataset</h3>
+            <p class="related-desc">3,400 hours of consented dual-channel call and field audio (0-35 dB SNR) with 0.3s barge-in labels and audio annotation metadata.</p>
+          </a>
+          <a class="related-card" href="/use-cases/real-time-voice-agents-indian-asr/">
+            <span class="related-tag">BUY / USE CASE</span>
+            <h3 class="related-title">Speech Data for Indian Voice Agents, Barge-In &amp; Noisy ASR</h3>
+            <p class="related-desc">Fix Indian voice-agent failures on 0.3s barge-in, 8kHz telephony, 80 dB noise, and Hinglish code-switching with dual-channel speech.</p>
+          </a>
+          <a class="related-card" href="/data-ethics/">
+            <span class="related-tag">BOTH / TRUST BRIDGE</span>
+            <h3 class="related-title">AI Data Ethics, Consent &amp; Provenance</h3>
+            <p class="related-desc">Zero scraping, bilingual written consent, direct above-market worker pay, below-chin privacy framing, and cryptographic provenance.</p>
+          </a>
+          <a class="related-card" href="/contact/?dataset=expressive-tts-studio#sample">
+            <span class="related-tag">BUY / CONVERSION PAGE</span>
+            <h3 class="related-title">Request a 10-Min Raw AI Dataset Sample</h3>
+            <p class="related-desc">Request 10 unedited minutes of consented factory video or Indian speech data plus JSONL schema inside 24 hours. Direct founder line.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-wave-wrap" aria-hidden="true">
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#f5f7ff" data-bottom="#07169e" data-solid-edge="bottom" data-seed="83" data-scatter="0.5"></canvas>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div>
+            <a class="site-logo" href="/">
+              <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+              </svg>
+              <span>bharat frontier</span>
+            </a>
+            <br>
+            <a class="footer-founder-line" href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>
+          </div>
+          <div class="footer-stamp">
+            <strong>recorded by us. never scraped.</strong>
+            <span>Consented real-world factory video, robotics POV, and 22-language Indian voice datasets for frontier AI labs and vetted data partners.</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Buy AI Data</h2>
+          <ul class="footer-links">
+            <li><a href="/datasets/">all 12 datasets</a></li>
+            <li><a href="/datasets/manufacturing-video/">manufacturing video</a></li>
+            <li><a href="/datasets/egocentric-robotics-video/">egocentric robotics</a></li>
+            <li><a href="/datasets/indic-voice/">indic voice (22 langs)</a></li>
+            <li><a href="/datasets/indic-handwriting-ocr/">handwriting &amp; OCR</a></li>
+            <li><a href="/custom-data-collection/">custom capture</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Sell AI Data</h2>
+          <ul class="footer-links">
+            <li><a href="/sell-data/">sell data to AI labs</a></li>
+            <li><a href="/sell-data/video/">sell video footage</a></li>
+            <li><a href="/sell-data/factory-warehouse-video/">factory &amp; warehouse video</a></li>
+            <li><a href="/sell-data/voice-call-center-audio/">voice &amp; call audio</a></li>
+            <li><a href="/sell-data/enterprise-data-licensing/">enterprise data broker</a></li>
+            <li><a href="/sell-data/calculator/">data value calculator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Guides &amp; Trust</h2>
+          <ul class="footer-links">
+            <li><a href="/guides/ai-data-licensing-guide/">AI data licensing guide</a></li>
+            <li><a href="/templates/ai-training-data-consent-release/">consent release template</a></li>
+            <li><a href="/compare/best-ai-training-data-providers/">top AI data providers</a></li>
+            <li><a href="/glossary/">AI data glossary</a></li>
+            <li><a href="/data-ethics/">data ethics</a></li>
+            <li><a href="/security/">security</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>copyright &copy; 2026 Bharat Frontier Labs.</span>
+        <div class="footer-bottom-links">
+          <a href="/about/">about</a>
+          <a href="/contact/#sample">request sample</a>
+          <a href="/privacy/">privacy</a>
+          <a href="/terms/">terms</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/pixel-canvas.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b21e2">
+  <title>Physical AI, VLA Robotics &amp; World Model Training Data</title>
+  <meta name="description" content="Why physical AI, VLA, and world models need synchronized 4K60 hand-tool POV video, error-recovery clips, and stereo depth/IMU streams.">
+  <link rel="canonical" href="https://bharatfrontierlabs.com/use-cases/vla-robotics-world-models-data/">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Physical AI, VLA Robotics &amp; World Model Training Data">
+  <meta property="og:description" content="Why physical AI, VLA, and world models need synchronized 4K60 hand-tool POV video, error-recovery clips, and stereo depth/IMU streams.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bharatfrontierlabs.com/use-cases/vla-robotics-world-models-data/">
+  <meta property="og:image" content="https://bharatfrontierlabs.com/assets/images/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Physical AI, VLA Robotics &amp; World Model Training Data">
+  <meta name="twitter:description" content="Why physical AI, VLA, and world models need synchronized 4K60 hand-tool POV video, error-recovery clips, and stereo depth/IMU streams.">
+  <meta name="twitter:image" content="https://bharatfrontierlabs.com/assets/images/og-card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/seo-pages.css">
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1925860675513961');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1925860675513961&ev=PageView&noscript=1" alt=""></noscript>
+  <!-- End Meta Pixel Code -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bharatfrontierlabs.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://bharatfrontierlabs.com/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "VLA & World Model Data",
+      "item": "https://bharatfrontierlabs.com/use-cases/vla-robotics-world-models-data/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Physical AI, VLA Robotics & World Model Training Data",
+  "description": "Why physical AI, VLA, and world models need synchronized 4K60 hand-tool POV video, error-recovery clips, and stereo depth/IMU streams.",
+  "url": "https://bharatfrontierlabs.com/use-cases/vla-robotics-world-models-data/",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Organization",
+    "name": "Bharat Frontier Labs Field & Data Engineering Team",
+    "url": "https://bharatfrontierlabs.com/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Bharat Frontier Labs",
+    "url": "https://bharatfrontierlabs.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://bharatfrontierlabs.com/assets/images/og-card.png"
+    }
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do robotics teams use human factory POV video if their robot has a different gripper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Teams use synchronized human manipulation footage to pretrain visual encoders, action-conditioned video world models, and cross-embodiment VLA priors (object affordances, contact sequences, failure recovery), then align the action head with smaller robot-specific teleoperation datasets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What camera synchronization accuracy do your multi-view manufacturing clips maintain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our synchronized wrist and calibrated overhead 4K60 rigs maintain under 2 milliseconds (<2ms) genlock sync skew across views, paired with 1/120s locked anti-flicker shutters and unified clipId metadata."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do your physical AI datasets include genuine failures and error recovery?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Because crews record live working shifts across 14 Indian factories and logistics hubs, clips naturally contain tool slips, burr rework, cross-threaded fasteners, cable snags, and occluded parcel re-grasps rather than idealized lab takes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we commission 100% exclusive capture for a proprietary manipulation task?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Bespoke field capture ships first delivery in 10 days inside single-tenant cloud prefixes, with full exclusive IP buyout options and 30-day certified deletion after written QA acceptance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in the free 24-hour evaluation sample?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You receive 10 unedited raw minutes from the target corpus, matching camera streams, and the exact JSONL/Parquet annotation schema delivered directly to inspect before commercial licensing."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/" aria-label="Bharat Frontier Labs home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2V26M3 8.3L25 19.7M25 8.3L3 19.7" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+          <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+        </svg>
+        <span>bharat frontier</span>
+      </a>
+      <div class="cred-nav-box">
+        <a class="cred-nav-secondary" href="/sell-data/">Sell Data</a>
+        <a class="cred-nav-cta" href="/contact/#sample">Request Sample</a>
+        <button class="cred-menu-trigger" type="button" popovertarget="concierge-menu" popovertargetaction="toggle" aria-controls="concierge-menu" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5.5h16M2 10h16M2 14.5h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="concierge-menu" class="concierge-drawer" popover="auto" aria-label="Site navigation">
+    <div class="concierge-inner">
+      <div class="concierge-top">
+        <a class="site-logo" href="/"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2V26M3 8.3L25 19.7M25 8.3L3 19.7" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+          <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+        </svg><span>bharat frontier</span></a>
+        <button class="concierge-close" type="button" popovertarget="concierge-menu" popovertargetaction="hide" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="concierge-grid">
+        <ul class="concierge-links">
+          <li><a href="/">home</a></li>
+          <li><a href="/datasets/">buy datasets (12)</a></li>
+          <li><a href="/custom-data-collection/">custom capture</a></li>
+          <li><a href="/sell-data/">sell data to AI</a></li>
+          <li><a href="/sell-data/calculator/">data value calculator</a></li>
+          <li><a href="/about/">about</a></li>
+          <li><a href="/contact/#sample">request a sample</a></li>
+        </ul>
+        <div class="concierge-meta">
+          <div class="concierge-meta-block">
+            <strong>Direct Founder Line</strong>
+            <a href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>
+          </div>
+          <div class="concierge-meta-block">
+            <strong>Guides &amp; Legal</strong>
+            <div class="concierge-sublinks">
+              <a href="/guides/ai-data-licensing-guide/">data licensing</a>
+              <a href="/templates/ai-training-data-consent-release/">consent template</a>
+              <a href="/glossary/">glossary</a>
+              <a href="/data-ethics/">data ethics</a>
+              <a href="/security/">security</a>
+              <a href="/manifest.json">manifest.json</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="concierge-foot">recorded by us. never scraped. built for buyers and data partners.</div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="section-blue hatched-rails hero-seo">
+      <canvas class="pixel-cloud-canvas" data-seed="30" data-cell="8" aria-hidden="true"></canvas>
+      <div class="section-inner">
+        <div class="container">
+          <nav class="breadcrumb-mono" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/datasets/">Datasets</a> / <strong>VLA &amp; World Model Data</strong></nav>
+          <h1 class="seo-h1">Physical AI dataset for VLA robotics &amp; world models <span class="corner-frame"><svg class="corner-plus tl" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus tr" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus bl" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus br" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>physical ai</span></h1>
+          <p class="seo-hero-sub">Why visuomotor policies and physical world models stall on web video, and how synchronized 4K60 hand-tool POV, stereo RGB-D, 200Hz IMU, and error-recovery trajectories close production gaps.</p>
+          <div class="dataset-hero-actions">
+            <a class="btn btn-white" href="/contact/?dataset=wire-harness-robotics#sample">Request 10-Min Raw Slice &rarr;</a>
+            <a class="btn btn-outline-white" href="/datasets/">Browse All 12 Datasets</a>
+          </div>
+          <div class="dataset-hero-meta">4,200+ hrs manufacturing video, 1,850 hrs stereo RGB-D cable manipulation, 2,100 hrs warehouse picking, 1,460 hrs torque + IMU.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-wave-wrap" aria-hidden="true">
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#0b21e2" data-bottom="#ffffff" data-solid-edge="top" data-seed="7" data-scatter="0.5"></canvas>
+    </div>
+
+    <section class="section-white" style="padding-block: 0; border-block-end: 1px solid var(--line);">
+      <div class="container">
+        <div class="kpi-strip">
+          <div>
+            <div class="kpi-num">4,200+ Hrs</div>
+            <div class="kpi-desc">Synchronized 4K60 industrial floor video across 14 live factories</div>
+          </div>
+          <div>
+            <div class="kpi-num">1,850 Hrs</div>
+            <div class="kpi-desc">Stereo RGB-D + wrist POV deformable cable &amp; bimanual manipulation</div>
+          </div>
+          <div>
+            <div class="kpi-num">2,100 Hrs</div>
+            <div class="kpi-desc">Synced chest &amp; overhead 60fps warehouse picking and palletizing</div>
+          </div>
+          <div>
+            <div class="kpi-num">&lt;2ms Sync</div>
+            <div class="kpi-desc">Hardware genlock skew across wrist and calibrated overhead rigs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="seo-content-section">
+      <div class="container">
+        <div class="geo-top-stack">
+          <div class="tldr-box">
+            <div class="tldr-label">TL;DR: Physical AI Data Requirements Spec</div>
+            <p>Training Vision-Language-Action (VLA) models and industrial world models requires contact-rich manipulation trajectories that do not exist on YouTube: synchronized wrist and overhead 4K60 views (&lt;2ms genlock skew), stereo depth and 200Hz wrist IMU streams, deformable object physics, and real human error-recovery clips (tool slips, cross-threaded fasteners, occluded re-grasps). Inspect a free 10-minute unedited raw slice within 24 hours before licensing.</p>
+          </div>
+          <div class="answer-first">
+            <div class="answer-first-label">Direct Answer</div>
+            <p>A production physical AI dataset supplies synchronized multi-view manipulation video, depth or inertial sensor streams, and timestamped action boundaries captured in real working environments rather than scripted lab demos. Vision-Language-Action (VLA) policies and physical world models need this contact-rich field data to learn hand-object occlusion, deformable cable routing, variable friction, and live slip recovery that web-scraped clips omit.</p>
+          </div>
+        </div>
+
+        <div class="seo-layout">
+          <article class="seo-article">
+<h2>Why Do VLA Policies and World Models Fail on Web Video?</h2>
+            <p>Internet video teaches high-level semantics (what a wrench looks like), but it fails on closed-loop control (how much wrist roll clears a jammed hex clamp without dropping an aluminum manifold). Web clips are edited to hide mistakes, filmed from unstable third-person angles, and compressed at variable framerates with zero multi-view time synchronization.</p>
+            <p>When teams move from Vision-Language Models to embodied action policies, data architecture shifts completely. Review the architectural split in our <a href="/guides/vlm-vs-vla-training-data/">VLM vs VLA training data engineering guide</a>, then map your training bottleneck against the five physical signals below.</p>
+            <ul>
+              <li><strong>Close-range wrist geometry:</strong> Overhead cameras lose sight of finger contact the moment a human forearm or robot end-effector crosses the workpiece. Synchronized wrist cameras keep the contact patch visible at 60fps.</li>
+              <li><strong>Authentic failure and recovery states:</strong> Clean teleoperation demos teach policies only the happy path. Real Indian production shifts naturally capture burr rework, dropped fasteners, tangled wire loops, and bimanual re-grasps.</li>
+              <li><strong>Deformable dynamics under tension:</strong> Routing multi-strand cables, zip-tying flexible looms, and gripping irregular poly-wrapped parcels expose non-rigid physics that rigid-body simulators struggle to approximate.</li>
+              <li><strong>Multi-view metric consistency:</strong> Pairing wrist POV with calibrated overhead static cameras under &lt;2ms genlock skew lets world models learn 3D spatial consistency across viewpoints without frame drift.</li>
+            </ul>
+
+            <h2>Which Ready-Now BFL Corpora Map to Your Physical AI Pipeline?</h2>
+            <p>Every corpus below is recorded directly by Bharat Frontier Labs field crews across 14 working Indian factories and logistics hubs under signed bilingual consent and below-chin privacy framing. Use the table to match your model stage to ready inventory.</p>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Physical AI Use Case</th>
+                    <th>BFL Ready Corpus</th>
+                    <th class="col-num">Ready Hours</th>
+                    <th>Sensor &amp; Annotation Streams</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-primary">Deformable Bimanual Manipulation</td>
+                    <td><a href="/datasets/egocentric-robotics-video/">Egocentric Robotics &amp; Grasping</a></td>
+                    <td class="col-mono col-num">1,850</td>
+                    <td>Head-mount stereo RGB-D + dual wrist 60fps, sub-second grasp state JSONL</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">CNC Setup, Tool Change &amp; Caliper QA</td>
+                    <td><a href="/datasets/manufacturing-video/">Manufacturing Floor Video</a></td>
+                    <td class="col-mono col-num">4,200+</td>
+                    <td>1x wrist + 3x calibrated overhead 4K60 (&lt;2ms sync), 21-pt hand + tool keypoints</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">High-Density Fulfillment &amp; Palletizing</td>
+                    <td><a href="/datasets/warehouse-picking-video/">Warehouse Picking &amp; Palletizing</a></td>
+                    <td class="col-mono col-num">2,100</td>
+                    <td>Synced chest + overhead 60fps, occluded grasp recovery clips, SKU &amp; weight metadata</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Force-Sensitive Torque &amp; Fastening</td>
+                    <td>Automotive Torque Sub-Assembly</td>
+                    <td class="col-mono col-num">1,460</td>
+                    <td>4K60 video + 200Hz wrist IMU, fastener torque metadata, cross-thread rework events</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>How Does Real Industrial Video Pair With Simulation and Teleoperation?</h2>
+            <p>Most frontier robotics teams run a three-layer data recipe rather than betting on a single source:</p>
+            <ol>
+              <li><strong>Simulation for cheap kinematic coverage:</strong> Generate synthetic sweeps for lighting, camera extrinsics, and collision-safety boundaries where physical trials are unsafe or expensive. See our honest breakdown in <a href="/compare/real-world-vs-synthetic-robotics-data/">real-world vs synthetic robotics data (sim-to-real gap)</a>.</li>
+              <li><strong>Real human factory POV for broad manipulation priors:</strong> Pretrain video world models and cross-embodiment VLA backbones on thousands of hours of real human hand-tool interaction captured at a fraction of robot-teleoperation cost per hour.</li>
+              <li><strong>Target-embodiment teleoperation for final policy alignment:</strong> Fine-tune action heads on smaller volumes of your specific robot arm's joint states once visual physics and grasp affordances are grounded in real-world footage.</li>
+            </ol>
+
+            <h2>How Are Multi-Camera Robotics Streams Engineered and Delivered?</h2>
+            <p>Field consistency determines whether video drops straight into your PyTorch dataloader or stalls in preprocessing. Our crews lock 1/120s anti-flicker shutters against 50Hz industrial lighting, maintain &lt;2ms genlock skew across wrist and overhead views, and tie every camera stream, IMU sample, and JSONL timeline to one immutable <code>clipId</code>. Inspect our exact rig tolerances in the <a href="/guides/egocentric-video-capture-spec/">wrist and synchronized cameras capture specification</a>.</p>
+            <p>Datasets ship as PyTorch WebDataset (.tar) shards, Apache Parquet tables, and JSONL manifests with SHA-256 checksums via direct AWS S3, GCS, or Azure sync. Need a target task not listed above? Custom exclusive capture kicks off with first delivery in 10 days.</p>
+
+            <div class="tradeoff-box">
+              <div class="tradeoff-title">Honest Scope &amp; Constraints of Human Factory Video for Robotics</div>
+              <ul>
+                <li><strong>Human hand kinematics require retargeting:</strong> Real factory operator video gives rich visual dynamics, object physics, and 21-point hand keypoints, but mapping human 5-finger dexterity onto a 2-finger parallel gripper or custom humanoid hand still requires retargeting or embodiment-specific fine-tuning.</li>
+                <li><strong>No direct joint-torque motor currents from human operators:</strong> Our automotive assembly track provides 200Hz wrist IMU streams and pneumatic/digital wrench torque metadata, not robot actuator encoder ticks.</li>
+                <li><strong>Below-chin privacy framing by default:</strong> Faces are kept out of frame on bench rigs (and redacted on wide bay shots), so this corpus is built for hand-tool manipulation and workspace world modeling, not facial-expression or gaze-tracking tasks.</li>
+              </ul>
+            </div>
+        <section class="seo-faq-section" id="faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>How do robotics teams use human factory POV video if their robot has a different gripper?</summary>
+            <div class="faq-item-body"><p>Teams use synchronized human manipulation footage to pretrain visual encoders, action-conditioned video world models, and cross-embodiment VLA priors (object affordances, contact sequences, failure recovery), then align the action head with smaller robot-specific teleoperation datasets.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What camera synchronization accuracy do your multi-view manufacturing clips maintain?</summary>
+            <div class="faq-item-body"><p>Our synchronized wrist and calibrated overhead 4K60 rigs maintain under 2 milliseconds (&lt;2ms) genlock sync skew across views, paired with 1/120s locked anti-flicker shutters and unified clipId metadata.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Do your physical AI datasets include genuine failures and error recovery?</summary>
+            <div class="faq-item-body"><p>Yes. Because crews record live working shifts across 14 Indian factories and logistics hubs, clips naturally contain tool slips, burr rework, cross-threaded fasteners, cable snags, and occluded parcel re-grasps rather than idealized lab takes.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can we commission 100% exclusive capture for a proprietary manipulation task?</summary>
+            <div class="faq-item-body"><p>Yes. Bespoke field capture ships first delivery in 10 days inside single-tenant cloud prefixes, with full exclusive IP buyout options and 30-day certified deletion after written QA acceptance.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What is included in the free 24-hour evaluation sample?</summary>
+            <div class="faq-item-body"><p>You receive 10 unedited raw minutes from the target corpus, matching camera streams, and the exact JSONL/Parquet annotation schema delivered directly to inspect before commercial licensing.</p></div>
+          </details>
+          </div>
+        </section>
+            <div class="author-stamp">
+              <span><strong>Authored &amp; verified by:</strong> Bharat Frontier Labs Field &amp; Data Engineering Team</span>
+              <span><strong>Standard:</strong> Provenance v2.0 &middot; Updated 2026-12-20</span>
+            </div>
+          </article>
+
+          <aside class="seo-sidebar" aria-label="Key details and action">
+            <div class="sidebar-card is-cobalt">
+              <div class="sidebar-eyebrow">24-Hour Evaluation</div>
+              <h2 class="sidebar-title">Inspect 10 raw minutes, free</h2>
+              <p class="sidebar-desc">Test unedited synchronized 4K60 wrist + overhead video, stereo depth streams, and JSONL grasp annotations on your own dataloader.</p>
+              <a class="btn btn-cobalt" href="/contact/?dataset=wire-harness-robotics#sample">Request Raw Sample &rarr;</a>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-eyebrow">Verified Specs</div>
+              <div class="kv-list">
+              <div class="kv-row"><span class="k">Sample Turnaround</span><span class="v">24 Hours (Free 10-Min Slice)</span></div>
+              <div class="kv-row"><span class="k">Delivery Formats</span><span class="v">WebDataset, Parquet, JSONL</span></div>
+              <div class="kv-row"><span class="k">Cloud Sync</span><span class="v">AWS S3, GCS, Azure Blob</span></div>
+              <div class="kv-row"><span class="k">Custom Capture</span><span class="v">10 Days to First Delivery</span></div>
+              </div>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-eyebrow">Connected Pages</div>
+              <ul class="sidebar-links">
+              <li><a href="/datasets/">Buy AI Training Data &amp; Multimodal Datasets</a></li>
+              <li><a href="/datasets/egocentric-robotics-video/">Egocentric Robotics &amp; Grasping Video Dataset</a></li>
+              <li><a href="/datasets/manufacturing-video/">Manufacturing Video Dataset</a></li>
+              <li><a href="/datasets/warehouse-picking-video/">Warehouse Picking &amp; Palletizing Dataset</a></li>
+              <li><a href="/guides/vlm-vs-vla-training-data/">VLM vs VLA Training Data</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-section" aria-labelledby="related-heading">
+      <div class="container">
+        <h2 id="related-heading" class="section-h2" style="font-size:clamp(28px,3.2vw,42px);">related specifications &amp; guides.</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/datasets/">
+            <span class="related-tag">BUY / PILLAR HUB</span>
+            <h3 class="related-title">Buy AI Training Data &amp; Multimodal Datasets</h3>
+            <p class="related-desc">Buy or license 18,400+ hours of consented factory video, egocentric robotics, 22-language voice, and OCR datasets. 24h raw sample.</p>
+          </a>
+          <a class="related-card" href="/datasets/egocentric-robotics-video/">
+            <span class="related-tag">BUY / DATASET SPOKE</span>
+            <h3 class="related-title">Egocentric Robotics &amp; Grasping Video Dataset</h3>
+            <p class="related-desc">1,850 hours of head-mounted stereo RGB-D and wrist POV wire-harness manipulation and grasping datasets for VLA and physical AI.</p>
+          </a>
+          <a class="related-card" href="/datasets/manufacturing-video/">
+            <span class="related-tag">BUY / DATASET SPOKE</span>
+            <h3 class="related-title">Manufacturing Video Dataset</h3>
+            <p class="related-desc">4,200+ hours of synchronized multi-camera CNC, torque, and assembly video across 14 Indian factories. Consented for robotics AI.</p>
+          </a>
+          <a class="related-card" href="/datasets/warehouse-picking-video/">
+            <span class="related-tag">BUY / DATASET SPOKE</span>
+            <h3 class="related-title">Warehouse Picking &amp; Palletizing Dataset</h3>
+            <p class="related-desc">2,100 hours of synced chest and overhead 60fps warehouse picking, barcode scanning, and parcel palletizing video from live hubs.</p>
+          </a>
+          <a class="related-card" href="/guides/vlm-vs-vla-training-data/">
+            <span class="related-tag">BUY / ENGINEERING SPEC</span>
+            <h3 class="related-title">VLM vs VLA Training Data</h3>
+            <p class="related-desc">Exact data differences between VLM and VLA models like pi0: why wrist cameras, kinematics, and error-recovery clips beat web captions.</p>
+          </a>
+          <a class="related-card" href="/compare/real-world-vs-synthetic-robotics-data/">
+            <span class="related-tag">BUY / COMPARISON</span>
+            <h3 class="related-title">Sim-to-Real Gap: Real Factory Video vs Synthetic Robotics</h3>
+            <p class="related-desc">Honest sim-to-real gap verdict: where synthetic physics suffices vs where flexible cables, glare, and tool slips require real video.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-wave-wrap" aria-hidden="true">
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#f5f7ff" data-bottom="#07169e" data-solid-edge="bottom" data-seed="83" data-scatter="0.5"></canvas>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div>
+            <a class="site-logo" href="/">
+              <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+              </svg>
+              <span>bharat frontier</span>
+            </a>
+            <br>
+            <a class="footer-founder-line" href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>
+          </div>
+          <div class="footer-stamp">
+            <strong>recorded by us. never scraped.</strong>
+            <span>Consented real-world factory video, robotics POV, and 22-language Indian voice datasets for frontier AI labs and vetted data partners.</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Buy AI Data</h2>
+          <ul class="footer-links">
+            <li><a href="/datasets/">all 12 datasets</a></li>
+            <li><a href="/datasets/manufacturing-video/">manufacturing video</a></li>
+            <li><a href="/datasets/egocentric-robotics-video/">egocentric robotics</a></li>
+            <li><a href="/datasets/indic-voice/">indic voice (22 langs)</a></li>
+            <li><a href="/datasets/indic-handwriting-ocr/">handwriting &amp; OCR</a></li>
+            <li><a href="/custom-data-collection/">custom capture</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Sell AI Data</h2>
+          <ul class="footer-links">
+            <li><a href="/sell-data/">sell data to AI labs</a></li>
+            <li><a href="/sell-data/video/">sell video footage</a></li>
+            <li><a href="/sell-data/factory-warehouse-video/">factory &amp; warehouse video</a></li>
+            <li><a href="/sell-data/voice-call-center-audio/">voice &amp; call audio</a></li>
+            <li><a href="/sell-data/enterprise-data-licensing/">enterprise data broker</a></li>
+            <li><a href="/sell-data/calculator/">data value calculator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Guides &amp; Trust</h2>
+          <ul class="footer-links">
+            <li><a href="/guides/ai-data-licensing-guide/">AI data licensing guide</a></li>
+            <li><a href="/templates/ai-training-data-consent-release/">consent release template</a></li>
+            <li><a href="/compare/best-ai-training-data-providers/">top AI data providers</a></li>
+            <li><a href="/glossary/">AI data glossary</a></li>
+            <li><a href="/data-ethics/">data ethics</a></li>
+            <li><a href="/security/">security</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>copyright &copy; 2026 Bharat Frontier Labs.</span>
+        <div class="footer-bottom-links">
+          <a href="/about/">about</a>
+          <a href="/contact/#sample">request sample</a>
+          <a href="/privacy/">privacy</a>
+          <a href="/terms/">terms</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/pixel-canvas.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

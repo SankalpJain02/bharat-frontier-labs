@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b21e2">
+  <title>Call Center &amp; Audio Annotation Dataset | 3,400 Hrs Dual-Ch</title>
+  <meta name="description" content="3,400 hours of consented dual-channel call and field audio (0-35 dB SNR) with 0.3s barge-in labels and audio annotation metadata.">
+  <link rel="canonical" href="https://bharatfrontierlabs.com/datasets/noisy-call-center-audio/">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Call Center &amp; Audio Annotation Dataset | 3,400 Hrs Dual-Ch">
+  <meta property="og:description" content="3,400 hours of consented dual-channel call and field audio (0-35 dB SNR) with 0.3s barge-in labels and audio annotation metadata.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bharatfrontierlabs.com/datasets/noisy-call-center-audio/">
+  <meta property="og:image" content="https://bharatfrontierlabs.com/assets/images/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Call Center &amp; Audio Annotation Dataset | 3,400 Hrs Dual-Ch">
+  <meta name="twitter:description" content="3,400 hours of consented dual-channel call and field audio (0-35 dB SNR) with 0.3s barge-in labels and audio annotation metadata.">
+  <meta name="twitter:image" content="https://bharatfrontierlabs.com/assets/images/og-card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/seo-pages.css">
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1925860675513961');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1925860675513961&ev=PageView&noscript=1" alt=""></noscript>
+  <!-- End Meta Pixel Code -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bharatfrontierlabs.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://bharatfrontierlabs.com/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Noisy Call Center Audio",
+      "item": "https://bharatfrontierlabs.com/datasets/noisy-call-center-audio/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Noisy Call Center & Field Dual-Channel Audio Dataset (3,400 Hours)",
+  "description": "3,400 hours of consented dual-channel Indian-English and code-switched call and field audio (0-35 dB SNR, 60-85 dB ambient backgrounds) from Bengaluru, Delhi NCR, and Mumbai with 0.3s barge-in labels, word-level transcripts, and full PII redaction.",
+  "url": "https://bharatfrontierlabs.com/datasets/noisy-call-center-audio/",
+  "keywords": [
+    "audio annotation service",
+    "call center audio dataset",
+    "noisy speech dataset",
+    "asr dataset",
+    "speech to text dataset"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Bharat Frontier Labs",
+    "url": "https://bharatfrontierlabs.com"
+  },
+  "license": "https://bharatfrontierlabs.com/terms/",
+  "isAccessibleForFree": false,
+  "spatialCoverage": "Bengaluru, Delhi NCR, and Mumbai, India",
+  "measurementTechnique": "Dual-channel isolated telephony (8kHz/16kHz) and field recording with measured 0-35 dB SNR tagging, 0.3s interruption/barge-in timestamps, human-audited transcripts, and bilingual written consent"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can Bharat Frontier Labs also provide custom audio annotation services on bespoke speech specs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Beyond licensing the 3,400-hour ready corpus, our annotation and field voice teams run custom bilingual capture and word-level transcription, diarization, SNR tagging, and barge-in annotation starting with a 10-day kickoff."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurately are barge-in and overlapping speech events labeled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because speakers are captured on separated dual channels, annotators verify overlap onset and offset down to sub-second precision (such as 0.3s barge-ins) without cross-channel bleed masking the interrupting speaker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are real customer phone numbers or account details left in the audio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Automated detection followed by human QA scrubs personal names, phone numbers, OTPs, payment numbers, and account IDs in both the audio stream and the JSONL transcript."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What Indian accents and noise environments are covered in the 3,400 hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Recordings span consented speakers across Bengaluru, Delhi NCR, and Mumbai covering Indian-accented English and natural Hindi/regional code-switching across 60 to 85 dB office, call-floor, and street environments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in the free 24-hour evaluation sample?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You receive 10 unedited minutes of dual-channel audio across varying SNR bands along with the matching word-level JSONL schema, barge-in tags, and SHA-256 checksums."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/" aria-label="Bharat Frontier Labs home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2V26M3 8.3L25 19.7M25 8.3L3 19.7" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+          <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+        </svg>
+        <span>bharat frontier</span>
+      </a>
+      <div class="cred-nav-box">
+        <a class="cred-nav-secondary" href="/sell-data/">Sell Data</a>
+        <a class="cred-nav-cta" href="/contact/#sample">Request Sample</a>
+        <button class="cred-menu-trigger" type="button" popovertarget="concierge-menu" popovertargetaction="toggle" aria-controls="concierge-menu" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5.5h16M2 10h16M2 14.5h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="concierge-menu" class="concierge-drawer" popover="auto" aria-label="Site navigation">
+    <div class="concierge-inner">
+      <div class="concierge-top">
+        <a class="site-logo" href="/"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2V26M3 8.3L25 19.7M25 8.3L3 19.7" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+          <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+        </svg><span>bharat frontier</span></a>
+        <button class="concierge-close" type="button" popovertarget="concierge-menu" popovertargetaction="hide" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="concierge-grid">
+        <ul class="concierge-links">
+          <li><a href="/">home</a></li>
+          <li><a href="/datasets/">buy datasets (12)</a></li>
+          <li><a href="/custom-data-collection/">custom capture</a></li>
+          <li><a href="/sell-data/">sell data to AI</a></li>
+          <li><a href="/sell-data/calculator/">data value calculator</a></li>
+          <li><a href="/about/">about</a></li>
+          <li><a href="/contact/#sample">request a sample</a></li>
+        </ul>
+        <div class="concierge-meta">
+          <div class="concierge-meta-block">
+            <strong>Direct Founder Line</strong>
+            <a href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>
+          </div>
+          <div class="concierge-meta-block">
+            <strong>Guides &amp; Legal</strong>
+            <div class="concierge-sublinks">
+              <a href="/guides/ai-data-licensing-guide/">data licensing</a>
+              <a href="/templates/ai-training-data-consent-release/">consent template</a>
+              <a href="/glossary/">glossary</a>
+              <a href="/data-ethics/">data ethics</a>
+              <a href="/security/">security</a>
+              <a href="/manifest.json">manifest.json</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="concierge-foot">recorded by us. never scraped. built for buyers and data partners.</div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="section-blue hatched-rails hero-seo">
+      <canvas class="pixel-cloud-canvas" data-seed="85" data-cell="8" aria-hidden="true"></canvas>
+      <div class="section-inner">
+        <div class="container">
+          <nav class="breadcrumb-mono" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/datasets/">Datasets</a> / <strong>Noisy Call Center Audio</strong></nav>
+          <h1 class="seo-h1">Call center audio dataset and audio annotation service, <span class="corner-frame"><svg class="corner-plus tl" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus tr" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus bl" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg class="corner-plus br" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 0V10M0 5H10" stroke="currentColor" stroke-width="1.5"/></svg>3,400 hrs</span></h1>
+          <p class="seo-hero-sub">Consented dual-channel Indian-English and code-switched call and field audio (0 to 35 dB SNR, 60 to 85 dB backgrounds) paired with 0.3s barge-in timestamps, diarization, and PII-redacted transcripts.</p>
+          <div class="dataset-hero-actions">
+            <a class="btn btn-white" href="/contact/?dataset=noisy-support-audio#sample">Request 10-Min Audio Slice &rarr;</a>
+            <a class="btn btn-outline-white" href="/datasets/indic-voice/">See Full Indic Voice Hub</a>
+          </div>
+          <div class="dataset-hero-meta">3,400 ready hours from Bengaluru, Delhi NCR, and Mumbai. Free 10-min dual-channel sample + JSONL schema in 24h.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-wave-wrap" aria-hidden="true">
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#0b21e2" data-bottom="#ffffff" data-solid-edge="top" data-seed="7" data-scatter="0.5"></canvas>
+    </div>
+
+    <section class="section-white" style="padding-block: 0; border-block-end: 1px solid var(--line);">
+      <div class="container">
+        <div class="kpi-strip">
+          <div>
+            <div class="kpi-num">3,400 hrs</div>
+            <div class="kpi-desc">consented dual-channel call and field conversational audio</div>
+          </div>
+          <div>
+            <div class="kpi-num">0 - 35 dB</div>
+            <div class="kpi-desc">measured SNR bands across 60-85 dB ambient street &amp; floor noise</div>
+          </div>
+          <div>
+            <div class="kpi-num">0.3s Tags</div>
+            <div class="kpi-desc">sub-second turn-taking, overlap, and interruption labels</div>
+          </div>
+          <div>
+            <div class="kpi-num">Zero PII</div>
+            <div class="kpi-desc">redacted phone numbers, names, OTPs, and account entities</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="seo-content-section">
+      <div class="container">
+        <div class="geo-top-stack">
+          <div class="tldr-box">
+            <div class="tldr-label">TL;DR - Dual-Channel Audio &amp; Annotation Spec</div>
+            <p>A <strong>3,400-hour consented call center audio dataset</strong> and human-verified <strong>audio annotation service</strong> built for noisy ASR, telephony voice agents, and Indian code-switching.</p><ul class="tldr-list"><li><strong>Acoustic profile:</strong> Separated dual-channel 8kHz/16kHz telephony and noisy field environments (60-85 dB floors), tagged from 0 dB to 35 dB SNR.</li><li><strong>Annotation layers:</strong> Word-level timestamps, speaker diarization, 0.3-second barge-in and overlap markers, code-switch language IDs, and redacted entity spans.</li><li><strong>Provenance &amp; delivery:</strong> Recorded in Bengaluru, Delhi NCR, and Mumbai under signed bilingual speaker releases; shipped via AWS S3, GCS, or Azure in WAV + JSONL/Parquet.</li></ul>
+          </div>
+          <div class="answer-first">
+            <div class="answer-first-label">Direct Answer</div>
+            <p>Bharat Frontier Labs combines a 3,400-hour dual-channel call center audio dataset with a dedicated human-verified audio annotation service covering Indian-accented English and bilingual code-switching across 0 to 35 dB SNR conditions. Every clip ships with separated speaker channels, 0.3-second barge-in and turn-taking timestamps, SNR tags, and fully scrubbed PII, backed by a free 10-minute unedited sample inside 24 hours.</p>
+          </div>
+        </div>
+
+        <div class="seo-layout">
+          <article class="seo-article">
+
+            <h2>Why do clean speech datasets break on live Indian support calls?</h2>
+            <p>Speech recognition and conversational voice agents trained on quiet audiobooks collapse on real Indian telephony traffic. Callers talk from 75 dB traffic, ceiling fans hum across open support floors, speakers switch fluidly between English and Hindi mid-clause, and impatient callers interrupt an AI prompt within 300 milliseconds.</p>
+            <p>When both voices are crushed onto one narrowband mono channel, even accurate ASR models drop overlapping words and voice-activity detectors fire false end-of-turn triggers. Read how engineering teams solve latency and interruption failures in our <a href="/use-cases/real-time-voice-agents-indian-asr/">real-time Indian voice agent ASR guide</a>.</p>
+
+            <h2>What does our audio annotation service and schema include?</h2>
+            <p>Beyond supplying raw dual-channel recordings, our linguistic QA teams annotate every utterance with fine-grained acoustic and conversational tags required for low-latency streaming ASR and full-duplex speech models. For broader multilingual coverage across 22 Indian languages, pair this set with our <a href="/datasets/indic-voice/">11,500+ hour Indic voice hub</a> or our <a href="/datasets/voice/hinglish-hindi-speech-dataset/">Hinglish and Hindi speech dataset</a>.</p>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Annotation / Audio Layer</th>
+                    <th>Verified Specification</th>
+                    <th>Output Schema</th>
+                    <th>Speech Model Impact</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-primary">Dual-Channel Split Audio</td>
+                    <td class="col-mono">Isolated Channel A / Channel B (8kHz / 16kHz &amp; WAV)</td>
+                    <td>Lossless WAV / WebDataset <code>.tar</code></td>
+                    <td>Clean ground truth during simultaneous overlapping speech</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Barge-In &amp; Turn-Taking</td>
+                    <td class="col-mono">0.3s interruption &amp; backchannel timestamps</td>
+                    <td>JSONL interval arrays per channel</td>
+                    <td>End-of-turn prediction and natural full-duplex voice agents</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Measured SNR Tagging</td>
+                    <td class="col-mono">0 dB to 35 dB SNR across 60-85 dB noise floors</td>
+                    <td>Segment-level numeric SNR in Parquet</td>
+                    <td>Curriculum weighting and noise-resilient ASR evaluation</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">Code-Switched Transcripts</td>
+                    <td class="col-mono">Word-level timestamps + Indian numerals &amp; acronyms</td>
+                    <td>UTF-8 JSONL + language-span tags</td>
+                    <td>Accurate Hinglish and accented English transcription (HSN, UPI, lakhs)</td>
+                  </tr>
+                  <tr>
+                    <td class="col-primary">PII Redaction &amp; Masking</td>
+                    <td class="col-mono">Audio tone/silence mask + typed entity placeholder</td>
+                    <td>Verified redaction offsets in manifest</td>
+                    <td>Zero personal phone, OTP, name, or account leakage</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>How do commercial dual-channel datasets compare against open corpora?</h2>
+            <p>Academic and open Indic speech benchmarks rarely ship separated dual-channel telephony recordings with explicit 0.3-second barge-in labels or unrestricted commercial indemnification. Inspect the exact license and acoustic gaps in our <a href="/compare/commercial-vs-open-indic-voice-datasets/">commercial vs open Indic voice datasets comparison</a>, or explore all speech and multimodal holdings across our <a href="/datasets/">complete dataset catalog</a>.</p>
+
+            <h2>How are consent, PII scrubbing, and cloud ingestion handled?</h2>
+            <p>Zero recordings are scraped from public calls or unauthorized BPO dumps. All 3,400 hours across Bengaluru, Delhi NCR, and Mumbai carry bilingual written participant releases granting commercial AI training rights, direct bank/UPI speaker compensation, and human-audited PII scrubbing. Full deliveries stream into AWS S3, Google Cloud Storage, or Azure Blob Storage in WebDataset, Apache Parquet, and JSONL with SHA-256 verification checksums.</p>
+
+            <div class="tradeoff-box">
+              <div class="tradeoff-title">Honest Drawbacks &amp; Fit Limits</div>
+              <ul>
+                <li><strong>Indian-English and Indic code-switching footprint:</strong> Captured across Bengaluru, NCR, and Mumbai speakers; this corpus is not a replacement for US Midwest, UK regional, or European call-center dialects.</li>
+                <li><strong>Redacted numeric PII spans:</strong> Real customer phone numbers, card digits, and personal names are scrubbed from audio and transcripts. Teams evaluating raw unredacted credit-card string recognition should supplement with synthetic non-PII digit sequences.</li>
+                <li><strong>Not an ultra-clean studio TTS voicebank:</strong> Because clips intentionally include 60-85 dB ambient floors and telephony bandwidth limits, use this set for ASR, VAD, and barge-in modeling rather than pristine studio TTS cloning.</li>
+              </ul>
+            </div>
+
+            <h2>Listen to ten unedited dual-channel minutes</h2>
+            <p>Request the <a href="/contact/?dataset=noisy-support-audio#sample">free 10-minute noisy call center audio sample</a> with aligned barge-in and SNR JSONL metadata delivered within 24 hours.</p>
+        
+        <section class="seo-faq-section" id="faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>Can Bharat Frontier Labs also provide custom audio annotation services on bespoke speech specs?</summary>
+            <div class="faq-item-body"><p>Yes. Beyond licensing the 3,400-hour ready corpus, our annotation and field voice teams run custom bilingual capture and word-level transcription, diarization, SNR tagging, and barge-in annotation starting with a 10-day kickoff.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How accurately are barge-in and overlapping speech events labeled?</summary>
+            <div class="faq-item-body"><p>Because speakers are captured on separated dual channels, annotators verify overlap onset and offset down to sub-second precision (such as 0.3s barge-ins) without cross-channel bleed masking the interrupting speaker.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Are real customer phone numbers or account details left in the audio?</summary>
+            <div class="faq-item-body"><p>No. Automated detection followed by human QA scrubs personal names, phone numbers, OTPs, payment numbers, and account IDs in both the audio stream and the JSONL transcript.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What Indian accents and noise environments are covered in the 3,400 hours?</summary>
+            <div class="faq-item-body"><p>Recordings span consented speakers across Bengaluru, Delhi NCR, and Mumbai covering Indian-accented English and natural Hindi/regional code-switching across 60 to 85 dB office, call-floor, and street environments.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What is included in the free 24-hour evaluation sample?</summary>
+            <div class="faq-item-body"><p>You receive 10 unedited minutes of dual-channel audio across varying SNR bands along with the matching word-level JSONL schema, barge-in tags, and SHA-256 checksums.</p></div>
+          </details>
+          </div>
+        </section>
+            <div class="author-stamp">
+              <span><strong>Authored &amp; verified by:</strong> Bharat Frontier Labs Field &amp; Data Engineering Team</span>
+              <span><strong>Standard:</strong> Provenance v2.0 &middot; Updated 2026-12-20</span>
+            </div>
+          </article>
+
+          <aside class="seo-sidebar" aria-label="Key details and action">
+            <div class="sidebar-card is-cobalt">
+              <div class="sidebar-eyebrow">Telephony &amp; Noisy ASR</div>
+              <h2 class="sidebar-title">Audition 10 Raw Minutes</h2>
+              <p class="sidebar-desc">Dual-channel noisy call audio (0-35 dB SNR) with 0.3s barge-in labels and JSONL transcripts delivered free in 24h.</p>
+              <a class="btn btn-cobalt" href="/contact/?dataset=noisy-support-audio#sample">Request Audio Sample &rarr;</a>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-eyebrow">Verified Specs</div>
+              <div class="kv-list">
+              <div class="kv-row"><span class="k">Ready Volume</span><span class="v">3,400 hours</span></div>
+              <div class="kv-row"><span class="k">Audio Format</span><span class="v">Dual-Ch 8kHz / 16kHz</span></div>
+              <div class="kv-row"><span class="k">SNR Range</span><span class="v">0 dB to 35 dB tagged</span></div>
+              <div class="kv-row"><span class="k">Sample SLA</span><span class="v">Free 10 min in 24h</span></div>
+              </div>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-eyebrow">Connected Pages</div>
+              <ul class="sidebar-links">
+              <li><a href="/datasets/">Buy AI Training Data &amp; Multimodal Datasets</a></li>
+              <li><a href="/datasets/indic-voice/">Indian Voice &amp; Speech Dataset</a></li>
+              <li><a href="/datasets/voice/hinglish-hindi-speech-dataset/">Hinglish &amp; Hindi Speech Dataset</a></li>
+              <li><a href="/use-cases/real-time-voice-agents-indian-asr/">Speech Data for Indian Voice Agents, Barge-In &amp; Noisy ASR</a></li>
+              <li><a href="/compare/commercial-vs-open-indic-voice-datasets/">AI4Bharat &amp; Project Vaani vs Commercial Indian Voice Data</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-section" aria-labelledby="related-heading">
+      <div class="container">
+        <h2 id="related-heading" class="section-h2" style="font-size:clamp(28px,3.2vw,42px);">related specifications &amp; guides.</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/datasets/">
+            <span class="related-tag">BUY / PILLAR HUB</span>
+            <h3 class="related-title">Buy AI Training Data &amp; Multimodal Datasets</h3>
+            <p class="related-desc">Buy or license 18,400+ hours of consented factory video, egocentric robotics, 22-language voice, and OCR datasets. 24h raw sample.</p>
+          </a>
+          <a class="related-card" href="/datasets/indic-voice/">
+            <span class="related-tag">BUY / DATASET SPOKE</span>
+            <h3 class="related-title">Indian Voice &amp; Speech Dataset</h3>
+            <p class="related-desc">11,500+ hours of consented Indian voice and audio datasets across 22 languages from 9,400+ speakers. 48kHz studio and 8kHz telephony.</p>
+          </a>
+          <a class="related-card" href="/datasets/voice/hinglish-hindi-speech-dataset/">
+            <span class="related-tag">BUY / LANGUAGE SPOKE</span>
+            <h3 class="related-title">Hinglish &amp; Hindi Speech Dataset</h3>
+            <p class="related-desc">Consented unscripted Hinglish and Hindi conversational and studio audio with dual-channel barge-in, dialects, and commercial releases.</p>
+          </a>
+          <a class="related-card" href="/use-cases/real-time-voice-agents-indian-asr/">
+            <span class="related-tag">BUY / USE CASE</span>
+            <h3 class="related-title">Speech Data for Indian Voice Agents, Barge-In &amp; Noisy ASR</h3>
+            <p class="related-desc">Fix Indian voice-agent failures on 0.3s barge-in, 8kHz telephony, 80 dB noise, and Hinglish code-switching with dual-channel speech.</p>
+          </a>
+          <a class="related-card" href="/compare/commercial-vs-open-indic-voice-datasets/">
+            <span class="related-tag">BUY / COMPARISON</span>
+            <h3 class="related-title">AI4Bharat &amp; Project Vaani vs Commercial Indian Voice Data</h3>
+            <p class="related-desc">Factual license and acoustic comparison of AI4Bharat, Project Vaani, and Common Voice against commercial dual-channel Indic speech.</p>
+          </a>
+          <a class="related-card" href="/contact/?dataset=noisy-support-audio#sample">
+            <span class="related-tag">BUY / CONVERSION PAGE</span>
+            <h3 class="related-title">Request a 10-Min Raw AI Dataset Sample</h3>
+            <p class="related-desc">Request 10 unedited minutes of consented factory video or Indian speech data plus JSONL schema inside 24 hours. Direct founder line.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-wave-wrap" aria-hidden="true">
+      <canvas class="pixel-wave-canvas is-subtle" data-top="#f5f7ff" data-bottom="#07169e" data-solid-edge="bottom" data-seed="83" data-scatter="0.5"></canvas>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div>
+            <a class="site-logo" href="/">
+              <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 2L25 8.3V19.7L14 26L3 19.7V8.3L14 2Z" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11.5" y="11.5" width="5" height="5" fill="currentColor"/>
+              </svg>
+              <span>bharat frontier</span>
+            </a>
+            <br>
+            <a class="footer-founder-line" href="mailto:founder@bharatfrontierlabs.com">founder@bharatfrontierlabs.com</a>
+          </div>
+          <div class="footer-stamp">
+            <strong>recorded by us. never scraped.</strong>
+            <span>Consented real-world factory video, robotics POV, and 22-language Indian voice datasets for frontier AI labs and vetted data partners.</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Buy AI Data</h2>
+          <ul class="footer-links">
+            <li><a href="/datasets/">all 12 datasets</a></li>
+            <li><a href="/datasets/manufacturing-video/">manufacturing video</a></li>
+            <li><a href="/datasets/egocentric-robotics-video/">egocentric robotics</a></li>
+            <li><a href="/datasets/indic-voice/">indic voice (22 langs)</a></li>
+            <li><a href="/datasets/indic-handwriting-ocr/">handwriting &amp; OCR</a></li>
+            <li><a href="/custom-data-collection/">custom capture</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Sell AI Data</h2>
+          <ul class="footer-links">
+            <li><a href="/sell-data/">sell data to AI labs</a></li>
+            <li><a href="/sell-data/video/">sell video footage</a></li>
+            <li><a href="/sell-data/factory-warehouse-video/">factory &amp; warehouse video</a></li>
+            <li><a href="/sell-data/voice-call-center-audio/">voice &amp; call audio</a></li>
+            <li><a href="/sell-data/enterprise-data-licensing/">enterprise data broker</a></li>
+            <li><a href="/sell-data/calculator/">data value calculator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">Guides &amp; Trust</h2>
+          <ul class="footer-links">
+            <li><a href="/guides/ai-data-licensing-guide/">AI data licensing guide</a></li>
+            <li><a href="/templates/ai-training-data-consent-release/">consent release template</a></li>
+            <li><a href="/compare/best-ai-training-data-providers/">top AI data providers</a></li>
+            <li><a href="/glossary/">AI data glossary</a></li>
+            <li><a href="/data-ethics/">data ethics</a></li>
+            <li><a href="/security/">security</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>copyright &copy; 2026 Bharat Frontier Labs.</span>
+        <div class="footer-bottom-links">
+          <a href="/about/">about</a>
+          <a href="/contact/#sample">request sample</a>
+          <a href="/privacy/">privacy</a>
+          <a href="/terms/">terms</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/pixel-canvas.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>
